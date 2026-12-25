@@ -209,9 +209,9 @@ function drawHero(dt, y) {
 /* ---------- διαδρομές σελίδας ---------- */
 function build() {
   paths = []; braids = []; marks = []; gut = R('.v2-wh').x; var d = parseFloat(getComputedStyle(document.body).getPropertyValue('--d')) || 9, k;
-  var ml = mob ? 9 : Math.max(20, gut * .46), mr = W - ml, q0 = R($('.v2-q', elLi[0])).cy;
+  var ml = mob ? 9 : Math.max(20, gut * .46), mr = W - ml, q0 = R($('.v2-nd', elLi[0])).cy;
   /* α. από τις γραμμές ως τον χώρο */
-  var yh = pin && mob ? R(after).b : R('.v2-hero').b, p = mob ? new Pen(ml, yh, yh).l(ml, q0) : new Pen(R('.v2-lf img').x - 30, q0, q0), qy = elLi.map(function (e) { return R($('.v2-q', e)).cy; }), lf = R('.v2-lf img'), nums = elSt.map(function (e) { return R($('.v2-num', e)); }), rm = R('.v2-rm'), ih = R('.v2-idx h2');
+  var yh = pin && mob ? R(after).b : R('.v2-hero').b, p = mob ? new Pen(ml, yh, yh).l(ml, q0) : new Pen(R('.v2-lf img').x - 30, q0, q0), qy = elLi.map(function (e) { return R($('.v2-nd', e)).cy; }), lf = R('.v2-lf img'), nums = elSt.map(function (e) { return R($('.v2-num', e)); }), rm = R('.v2-rm'), ih = R('.v2-idx h2');
   var ly = lf.y, lc = lf.x - 30, rail = mob ? ml : lc;
   qy.forEach(function (y, j) { if (j) p.l(rail, y); marks.push(['qa' + j, [p.t() - 6, p.t() + 80]]); });
   p.l(rail, lf.b + (mob ? 60 : 0));
@@ -353,8 +353,10 @@ function drawPeak(pr) {
 function measure() {
   setPin(); W = M.clientWidth; VH = innerHeight; mob = W < 900; w0 = mob ? 4 : Math.max(3.8, W * .003); MT = M.getBoundingClientRect().top + scrollY; HH = M.offsetHeight; CH = Math.min(HH, Math.round(VH * 1.8)); dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(9e6 / (W * CH)));
   [cb, cf].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(CH * dpr); c.style.width = W + 'px'; c.style.height = CH + 'px'; });
+  /* το συννεφάκι αγκαλιάζει το κείμενο, και όταν σπάει σε δύο σειρές */
+  elLi.forEach(function (e) { var q = $('.v2-q', e), sp = $('span', q), g = document.createRange(), z, c; q.style.width = ''; g.selectNodeContents(sp); z = sp.getBoundingClientRect().width / sp.offsetWidth || 1; c = getComputedStyle(sp); q.style.width = Math.ceil(g.getBoundingClientRect().width / z + parseFloat(c.paddingLeft) * 2 + 8) + 'px'; });
   buildHero(); build(); top = -1; vals = {};
-  elV.forEach(function (e) { e.v2y = R(e).y; }); var r = R(room); room.v2y = r.y; room.v2h = r.h; elRows.forEach(function (e) { e.v2y = R($('.v2-ph', e)).y; }); frame.on = null; if (!mob) { var ol = R('.v2-idx ol'); idx.o = { y: ol.y, h: ol.h - 36, p: $('.v2-ph').offsetHeight, hd: document.querySelector('header').offsetHeight }; } ready = true; wake();
+  elLi.forEach(function (e) { e.v2y = R(e).y; }); elV.forEach(function (e) { e.v2y = R(e).y; }); var r = R(room); room.v2y = r.y; room.v2h = r.h; elRows.forEach(function (e) { e.v2y = R($('.v2-ph', e)).y; }); frame.on = null; if (!mob) { var ol = R('.v2-idx ol'); idx.o = { y: ol.y, h: ol.h - 36, p: $('.v2-ph').offsetHeight, hd: document.querySelector('header').offsetHeight }; } ready = true; wake();
 }
 function frame(t) {
   raf = 0; if (!ready) return; var y = scrollY - MT, dt = Math.min(50, t - last || 16), hd = red ? 1e9 : y + VH * .8, near = red ? 1 : 1 - Math.pow(.03, dt / 260), i; last = t;
@@ -364,6 +366,7 @@ function frame(t) {
   var y0 = top - 30, y1 = top + CH + 30, vis = hero.bottom > y0; paths.forEach(function (p) { drawPath(p, y0, y1, headS); }); braids.forEach(function (b) { drawBraid(b, y0, y1, headS); });
   var opening = vis && drawHero(dt, y); if (!red && !mob) set(M, '--hp', clamp(y / VH, 0, 1));
   marks.forEach(function (m) { var f = clamp((headS - m[1][0]) / Math.max(1, m[1][1] - m[1][0]), 0, 1), j = +m[0].slice(2), k = m[0].slice(0, 2); if (k === 'st') set(elSt[j], '--f', ss(f)); else if (k === 'qa') { set(elLi[j], '--an', red ? 1 : ss(f)); } else set(k === 'bd' ? elRows[j] : elCe[j], '--b', q5(f)); });
+  elLi.forEach(function (e) { set(e, '--q', red ? 1 : clamp((y + VH * (mob ? .9 : .94) - e.v2y) / (VH * .2), 0, 1)); });
   elV.forEach(function (e) { set(e, '--on', red ? 1 : ss((y + VH * .78 - e.v2y) / (VH * .16))); }); set(room, '--rp', red ? .5 : clamp((y + VH - room.v2y) / (VH + room.v2h), 0, 1));
   if (mob) elRows.forEach(function (e) { set(e, '--r', red ? 1 : q5((y + VH * .95 - e.v2y) / (VH * .3))); });
   else { var on = -1, bd = 1e9; elRows.forEach(function (e, i) { var q = Math.abs(rowsY[i] - 50 - (y + VH * .6)); if (q < bd) { bd = q; on = i; } }); if (y + VH < rowsY[0] - 60 || y > rowsY[6] + 200) on = -1; if (hoverRow >= 0) on = hoverRow; if (on !== frame.on) { frame.on = on; elRows.forEach(function (e, i) { e.classList.toggle('on', i === on); }); idx.classList.toggle('live', on >= 0); } var o = idx.o; set(idx, '--py', clamp(y + o.hd + Math.max(16, (VH - o.hd - o.p) / 2) - o.y, 0, Math.max(0, o.h - o.p))); }

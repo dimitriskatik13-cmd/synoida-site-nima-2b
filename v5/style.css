@@ -739,3 +739,49 @@ html.js .v2-kb .v2-say{opacity:0;transition:opacity .5s 1.7s}html.js .v2-kb:has(
  .pin.act .v2-kb li.sel a span{background-size:100% 5px;font-weight:700}
  .pin .v2-kb ul li a{opacity:1!important}
 }
+
+/* ================= οι σκέψεις του γονέα: συννεφάκι σκέψης, και η απάντηση έρχεται από το νήμα ================= */
+.v2-th{z-index:4}
+.v2-th li::before{display:none}
+.v2-q{position:relative;font:600 clamp(20px,1.75vw,32px)/1.3 Comfortaa,system-ui,sans-serif;letter-spacing:-.04em;width:fit-content}
+.v2-q span{display:block;border:3px solid #5c5a5b;background:#F4F4F2;border-radius:34px 40px 36px 42px/38px 34px 42px 36px;padding:.72em 1.15em;text-wrap:balance;opacity:clamp(0,var(--q,1)*3,1);transform:scale(calc(.86 + .14*clamp(0,var(--q,1)*1.9,1)))}
+.v2-q i{position:absolute;border:3px solid #5c5a5b;background:#F4F4F2;border-radius:50%}
+.v2-q i:nth-of-type(1){width:18px;height:18px;scale:clamp(0,var(--q,1)*4 - 2,1)}
+.v2-q i:nth-of-type(2){width:12px;height:12px;scale:clamp(0,var(--q,1)*4 - 3,1)}
+.v2m .v2-a{position:relative;margin:0!important;max-width:none;opacity:1}
+.v2-a>span{display:block;opacity:calc(.12 + .88*var(--an,1))}
+.v2-nd{display:grid;place-items:center;border-radius:50%;background:#fff;border:3px solid var(--g);transform:scale(var(--an,1))}
+.v2-nd img{width:70%;height:auto}
+.v2m .v2-tl :is(h3,p){font:700 17px/1.3 Inter,sans-serif;letter-spacing:-.015em;color:var(--ink)}
+@media (max-width:899px){
+ .v2m .v2-wh{order:0;margin:0 0 34px}
+ .v2-tl{margin:0 0 16px}.v2m .v2-tl h3{font-size:20px}.v2-tl p{display:none}
+ .v2-th li{padding-bottom:30px}
+ .v2m .v2-q{font-size:clamp(20px,5.7vw,30px);margin-left:-4px;max-width:calc(100% + 8px)}
+ .v2-q span{transform-origin:12% 100%}
+ .v2-q i:nth-of-type(1){left:22px;bottom:-19px}
+ .v2-q i:nth-of-type(2){left:12px;bottom:-33px}
+ .v2m .v2-a{display:grid;grid-template-columns:50px 1fr;gap:0 14px;align-items:center;margin-top:40px!important;font-size:17px;line-height:1.5}
+ .v2-nd{width:50px;height:50px;align-self:start}
+ .v2-a>span{padding-top:1px}
+ .v2m .v2-a .b{display:block;font-size:18px;line-height:1.38;margin-bottom:2px}
+ /* κλαδί από το νήμα του περιθωρίου ως το σήμα */
+ .v2-a::before{content:"";position:absolute;left:-25px;top:23px;width:28px;height:4px;background:var(--g);transform-origin:0 50%;transform:scaleX(var(--an,1))}
+}
+@media (min-width:900px){
+ .v2m .v2-wh{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;padding:0}
+ .v2-wh h2{grid-column:1/6}
+ .v2m .v2-wh p{grid-column:6/12;margin:0;padding-left:16px;max-width:31em;font-size:clamp(18px,1.4vw,24px)}
+ .v2-tl{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin:clamp(44px,4.6vw,84px) 0 clamp(18px,1.8vw,30px)}
+ .v2-tl h3{grid-column:1/6;text-align:right;padding-right:132px}.v2-tl p{grid-column:6/13;padding-left:16px}
+ .v2m .v2-tl :is(h3,p){font-size:clamp(17px,1.25vw,22px)}
+ .v2m .v2-th{grid-column:1/-1}
+ .v2-th li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;padding-bottom:clamp(26px,2.5vw,46px)}
+ .v2m .v2-q{grid-column:1/6;justify-self:end;margin-right:104px}
+ .v2-q span{transform-origin:100% 60%}
+ .v2-q i:nth-of-type(1){right:-26px;top:calc(50% - 5px)}
+ .v2-q i:nth-of-type(2){right:-44px;top:calc(50% - 6px)}
+ .v2m .v2-a{grid-column:6/12;padding-left:16px;font-size:clamp(18px,1.4vw,24px);line-height:1.5}
+ .v2m .v2-a .b{display:block;font-size:1.1em}
+ .v2-nd{position:absolute;left:-60px;top:calc(50% - 30px);width:60px;height:60px}
+}
