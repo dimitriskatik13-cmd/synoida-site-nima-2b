@@ -1,0 +1,991 @@
+/* System layer (Opus 5.5 visual pass, 23/09/2026). Loads last, after preview.css and polish.css.
+   One container, one hero, three button roles, one line colour, one photo shape, one title scale.
+   Backgrounds and section colours stay exactly as they were. Source: VISUAL-AUDIT-20260923.md */
+:root{--wrap:1200px;--gutter:40px;--line:rgba(88,89,91,.18);--r-leaf:6px 56px 6px 6px;--r-leaf-sm:4px 32px 4px 4px;--ink-strong:#26282A;--green-text:#4F7A1F;--blue-text:#006E9C;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (max-width:1000px){
+  :root{--gutter:28px}
+}
+@media (max-width:700px){
+  :root{--gutter:20px;--r-leaf:6px 40px 6px 6px}
+}
+/* ---- 1. Fixes found in the review ---- */
+/* the header keeps its white background on every page (was transparent on Αξιολόγηση, Επικοινωνία, Διάγνωση, Απόρρητο) */
+body>header{background:rgba(255,255,255,.96)}
+/* no stray colour bar glued to the left edge of the dark sections */
+.brand-orbit::after{display:none}
+/* list rows settle with opacity only: no sideways drift, so the rows stay aligned */
+main .list-draw>li{transform:none}
+/* main: must beat the inline <style> of the template, which loads after this file */
+/* a sticky title must never ride over the text on narrow screens */
+@media (max-width:1023px){
+  .specialty-refined .specialty-process-layout>h2{position:static}
+}
+/* sections that had lost their top spacing */
+.layout-dialogue .specialty-focus,.layout-group .specialty-focus{padding-top:96px}
+@media (max-width:700px){
+  .layout-dialogue .specialty-focus,.layout-group .specialty-focus{padding-top:64px}
+}
+/* privacy lists get their bullets back */
+/* the logo dots pass behind the content of the section above the logo band, not over it */
+.stars-on .home-refined>section:not(#logo-reveal):not(.svc-pin)>*{position:relative;z-index:41}
+.stars-on .home-refined .svc-stage{z-index:41}
+@media (max-width:1023px){
+  .stars-on .home-refined .svc-stage{position:relative}
+}
+/* soft blobs are gone everywhere; the section colours underneath stay */
+.blur-2xl{display:none}
+/* ---- 2. One container: every page lines up with the header and the footer (content from x=160 at 1440px) ---- */
+.preview-container,.contact-wrap,.assessment-wrap,.about-wrap,.therapies-wrap,.speech-wrap,.specialty-wrap,.home-values-wrap{max-width:var(--wrap);padding-inline:var(--gutter)}
+.max-w-6xl{max-width:1184px}
+.topbar-in{max-width:1152px}
+.home-refined .logo-story-copy{margin-left:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)))}
+.home-refined .logo-story .cta-mark{right:max(6%,calc((100vw - var(--wrap))/2 + var(--gutter)))}
+@media (max-width:639px){
+  .max-w-6xl{padding-left:20px;padding-right:20px}
+  .home-refined .logo-story-copy{margin-left:0}
+  .home-refined .logo-story .cta-mark{right:auto}   /* στο κινητό το σήμα είναι στη ροή: χωρίς αυτό έφευγε 21px αριστερά από το κέντρο */
+}
+/* ---- 3. One section rhythm ---- */
+.about-section,.assessment-section,.therapies-section,.speech-section,.specialty-section,.home-refined .preview-section,.home-refined #preview-first-steps,.home-refined .preview-centres-section,.home-about{padding-block:96px}
+@media (max-width:700px){
+  .about-section,.assessment-section,.therapies-section,.speech-section,.specialty-section,.home-refined .preview-section,.home-refined #preview-first-steps,.home-refined .preview-centres-section,.home-about{padding-block:64px}
+}
+/* ---- 4. One photo hero for every inner page ---- */
+:is(.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero)>div{min-height:520px;align-items:flex-end}
+:is(.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero)>div>.reveal{padding-top:96px;padding-bottom:64px}
+:is(.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) .hero-scrim-b{background:linear-gradient(90deg,rgba(35,36,34,.78) 0%,rgba(35,36,34,.5) 45%,rgba(35,36,34,.14) 85%),linear-gradient(0deg,rgba(35,36,34,.4) 0%,rgba(35,36,34,0) 55%)}
+:is(.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) h1,.layout-group .specialty-hero h1{font-size:clamp(38px,4.4vw,56px);line-height:1.1;font-weight:700;letter-spacing:-.035em;margin:0 0 18px;max-width:900px}
+:is(.about-hero-copy,.therapies-hero-copy,.speech-hero-copy,.assessment-hero-copy,.contact-hero-copy),.specialty-hero-copy>p,.adult-hero .reveal>p.mt-4{font-size:17px;line-height:1.75;max-width:640px;color:#fff;margin-top:0}
+nav:is([aria-label="Breadcrumb"],.speech-breadcrumb){display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;line-height:1.6;margin:0 0 22px;color:rgba(255,255,255,.88)}
+nav:is([aria-label="Breadcrumb"],.speech-breadcrumb) [aria-current]{color:#fff;font-weight:600}
+nav:is([aria-label="Breadcrumb"],.speech-breadcrumb) a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){
+  :is(.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero)>div{min-height:460px}
+  :is(.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero)>div>.reveal{padding-top:72px;padding-bottom:44px}
+  :is(.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.86) 0%,rgba(35,36,34,.58) 50%,rgba(35,36,34,.28) 100%)}
+  :is(.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) h1,.layout-group .specialty-hero h1{font-size:36px;line-height:1.12}
+  :is(.about-hero-copy,.therapies-hero-copy,.speech-hero-copy,.assessment-hero-copy,.contact-hero-copy),.specialty-hero-copy>p,.adult-hero .reveal>p.mt-4{font-size:15px}
+  /* one short way back instead of a two-line trail */
+  nav:is([aria-label="Breadcrumb"],.speech-breadcrumb)>[aria-current],nav:is([aria-label="Breadcrumb"],.speech-breadcrumb)>span[aria-hidden]{display:none}
+  nav:is([aria-label="Breadcrumb"],.speech-breadcrumb)>a:not(:nth-last-child(3)){display:none}
+  nav:is([aria-label="Breadcrumb"],.speech-breadcrumb)>a:nth-last-child(3)::before{content:"← "}
+}
+/* the homepage hero on phones: darker at the bottom where the words sit, two buttons of the same width */
+@media (max-width:639px){
+  .home-refined .home-hero .hero-scrim{background:linear-gradient(180deg,rgba(35,36,34,.5) 0%,rgba(35,36,34,.42) 40%,rgba(35,36,34,.78) 100%)}
+  .home-refined .home-hero .mt-8>a{flex:1 1 100%;justify-content:center}
+}
+/* ---- 5. One title scale ---- */
+:is(.about-refined,.assessment-refined,.therapies-refined,.speech-refined,.specialty-refined,.contact-refined,.adult-refined) h2,.preview-section h2,.home-question h2,.home-about h2,.home-refined .logo-story-copy h2,.home-refined .svc-intro h2{font-size:clamp(28px,2.9vw,40px);line-height:1.2;font-weight:700;letter-spacing:-.03em}
+.about-close h2{font-size:clamp(34px,4vw,52px)}
+.therapies-guide h2{font-size:28px}
+.kicker,.about-refined .about-eyebrow,.therapies-refined .therapies-eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700}
+@media (max-width:639px){
+  .home-question h2 span{display:inline}
+}
+/* ---- 6. Buttons: three roles ---- */
+/* primary: green, for every "talk to us" */
+:is(.preview-button,.about-button,.assessment-button,.therapies-button,.speech-button,.specialty-button,.contact-email-action:not(.btn-secondary)),main a.bg-green,.home-refined .home-hero .mt-8>a:first-child{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:14px 28px;border:0;border-radius:999px;background:#8DC63F;color:var(--ink-strong);font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1.3;text-align:center;box-shadow:0 12px 26px -16px rgba(48,49,51,.55);transition:background-color .2s,transform .25s var(--ease),box-shadow .25s}
+:is(.preview-button,.about-button,.assessment-button,.therapies-button,.speech-button,.specialty-button,.contact-email-action:not(.btn-secondary)):hover,main a.bg-green:hover,.home-refined .home-hero .mt-8>a:first-child:hover{background:#7CB22E;transform:translateY(-2px);box-shadow:0 18px 32px -18px rgba(48,49,51,.6)}
+:is(.preview-button,.about-button,.assessment-button,.therapies-button,.speech-button,.specialty-button),main a.bg-green{margin-top:0}
+.home-refined .logo-story a.bg-green,.adult-close a.bg-green{min-height:58px;padding:16px 32px;font-size:16px}
+/* secondary: outlined, for "learn more" */
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:14px 28px;border-radius:999px;border:1.5px solid #58595B;background:transparent;color:#303133;font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1.3;box-shadow:none;transition:background-color .2s,color .2s,transform .25s var(--ease)}
+.btn-secondary:hover{background:#58595B;color:#fff;transform:translateY(-2px)}
+.contact-email-action.btn-secondary{min-height:50px}
+/* the arrow inside a button moves a little on hover */
+:is(.preview-button,.about-button,.assessment-button,.therapies-button,.speech-button,.specialty-button,.contact-email-action,.btn-secondary)>span[aria-hidden]{font-size:18px;line-height:1;transition:transform .25s var(--ease)}
+main a.bg-green>svg,.btn-secondary>svg,.home-refined .home-hero .mt-8>a>svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+:is(.preview-button,.about-button,.assessment-button,.therapies-button,.speech-button,.specialty-button,.contact-email-action,.btn-secondary,main a.bg-green):hover>:is(span[aria-hidden],svg){transform:translateX(4px)}
+/* header button: same colours, stays compact */
+header a.bg-green{color:var(--ink-strong);transition:background-color .2s,transform .25s var(--ease)}
+header a.bg-green:hover{transform:translateY(-1px)}
+/* text links: one underline, one arrow */
+:is(.about-text-link,.speech-text-link,.specialty-text-link,.therapies-text-link,.assessment-text-link),.contact-next a{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:8px 0;border-bottom:1.5px solid color-mix(in srgb,currentColor 38%,transparent);font-size:14px;font-weight:600;line-height:1.5;color:inherit;transition:border-color .2s}
+:is(.about-text-link,.speech-text-link,.specialty-text-link,.therapies-text-link,.assessment-text-link,.contact-next a)>span{font-size:18px;transition:transform .25s var(--ease)}
+:is(.about-text-link,.speech-text-link,.specialty-text-link,.therapies-text-link,.assessment-text-link,.contact-next a):hover{border-bottom-color:#8DC63F}
+:is(.about-text-link,.speech-text-link,.specialty-text-link,.therapies-text-link,.assessment-text-link,.contact-next a):hover>span{transform:translateX(4px)}
+:is(.about-hero-link,.speech-hero-link,.specialty-hero-link,.therapies-light-link){gap:14px;font-size:14px;font-weight:600;border-bottom:1.5px solid rgba(255,255,255,.6)}
+:is(.about-hero-link,.speech-hero-link,.specialty-hero-link,.therapies-light-link)>span{font-size:18px}
+.signs-cta{margin-top:26px}
+.specialty-close .specialty-text-link,.speech-close .speech-text-link,.assessment-close .assessment-text-link{font-size:14px}
+/* ---- 7. Numbered steps: one colour ---- */
+.home-refined .preview-steps li,.home-refined .preview-steps li:first-child,.home-refined .preview-steps li:nth-child(2),.home-refined .preview-steps li:nth-child(3){border-top:2px solid #8DC63F}
+.home-refined .preview-step-number{font-size:44px}
+.assessment-steps li:first-child{border-top-color:#8DC63F}
+.assessment-parent-note{border-left-color:#8DC63F}
+/* ---- 8. One line colour, one photo shape ---- */
+:is(.speech-observations li,.speech-area-list li,.speech-faq details,.specialty-domains>li,.specialty-signs-list li,.specialty-faq details,.assessment-steps li,.assessment-faq details,.therapy-entry,.therapies-guide li){border-color:var(--line)}
+.speech-area-list li:last-child,.specialty-refined .specialty-domains>li,.specialty-refined .specialty-domains>li:last-child,.speech-faq details:first-child,.specialty-faq details:first-child,.assessment-faq details:first-child,.specialty-signs-list li:last-child,.therapy-entry:last-child{border-color:var(--line)}
+main .depth-clip,main .mosaic,.speech-photo .depth-clip,.specialty-photo .depth-clip,.about-photo .depth-clip,.speech-practice .speech-photo .depth-clip,.specialty-dark .specialty-photo .depth-clip,.about-team .about-photo .depth-clip,.layout-guidance .specialty-photo .depth-clip,.layout-dialogue .specialty-photo .mosaic,.specialty-mat{border-radius:var(--r-leaf)}
+.assessment-photo img,.home-about .frame,.adult-refined .frame{border-radius:var(--r-leaf)}
+.home-about .rounded-\[2\.5rem\],.adult-refined .rounded-\[2\.5rem\]{border-radius:10px 70px 10px 10px}
+.therapy-photo{border-radius:var(--r-leaf-sm)}
+/* therapies page: each card carries the symbol and colour the therapy has on the home page */
+.therapy-photo::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--therapy-color)}
+.therapy-symbol{position:absolute;left:12px;bottom:15px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--therapy-color);color:#fff;box-shadow:0 0 0 3px #fff}
+.therapy-symbol svg{width:22px;height:22px}
+.home-refined .svc-card{border-radius:28px}
+.home-value{border-radius:24px}
+/* ---- 9. Therapy pages: one template ---- */
+/* a dark «how it works» section without a photo: title on top, the three steps side by side (no empty column) */
+.specialty-refined .specialty-process-layout:not(:has(.specialty-photo)){display:block}
+.specialty-refined .specialty-process-layout:not(:has(.specialty-photo))>h2{position:static;max-width:760px;margin-bottom:40px}
+.specialty-refined .specialty-process-layout:not(:has(.specialty-photo)) .specialty-process-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 40px}
+.specialty-refined .specialty-process-layout:not(:has(.specialty-photo)) .specialty-process-list li{margin-top:0}
+@media (max-width:900px){
+  .specialty-refined .specialty-process-layout:not(:has(.specialty-photo))>h2{margin-bottom:8px}
+  .specialty-refined .specialty-process-layout:not(:has(.specialty-photo)) .specialty-process-list{grid-template-columns:1fr}
+  .specialty-refined .specialty-process-layout:not(:has(.specialty-photo)) .specialty-process-list li{margin-top:23px}
+}
+/* the closing invitation is centred on every therapy page, like the speech page */
+.specialty-close{padding-block:88px 96px}
+.specialty-close>.specialty-wrap{display:block;max-width:820px;text-align:center}
+.specialty-close h2{max-width:none;margin-bottom:16px}
+.specialty-close p{max-width:620px;margin:0 auto 30px}
+.specialty-close .specialty-button,.specialty-close .specialty-text-link{margin:8px 14px}
+.specialty-close .specialty-text-link{display:inline-flex;justify-self:auto}
+.speech-close p{max-width:620px}
+@media (max-width:700px){
+  .specialty-close{padding-block:60px 68px}
+  .specialty-close .specialty-button{width:100%;margin:0 0 14px}
+  .specialty-close .specialty-text-link{margin:0}
+}
+/* four brand dots sign every closing invitation (the about page already has them); they draw in left to right */
+:is(.speech-close .speech-wrap,.specialty-close>.specialty-wrap,.assessment-close .assessment-wrap,.contact-next .contact-wrap,.adult-close>.reveal)::after{content:"";display:block;width:50px;height:8px;margin:40px auto 0;background:radial-gradient(circle,#8DC63F 3.6px,transparent 4.2px) 0 0/12.5px 8px no-repeat,radial-gradient(circle,#ED1C24 3.6px,transparent 4.2px) 12.5px 0/12.5px 8px no-repeat,radial-gradient(circle,#00AEEF 3.6px,transparent 4.2px) 25px 0/12.5px 8px no-repeat,radial-gradient(circle,#F7941D 3.6px,transparent 4.2px) 37.5px 0/12.5px 8px no-repeat}
+@media (prefers-reduced-motion:no-preference){
+  .js :is(.speech-close .speech-wrap,.specialty-close>.specialty-wrap,.assessment-close .assessment-wrap,.contact-next .contact-wrap,.adult-close>.reveal)::after{clip-path:inset(0 100% 0 0);transition:clip-path .9s .3s var(--ease)}
+  .js :is(.speech-close .speech-wrap,.specialty-close>.specialty-wrap,.assessment-close .assessment-wrap,.contact-next .contact-wrap,.adult-close>.reveal).in::after{clip-path:inset(0 0 0 0)}
+}
+/* ---- 10. Value icons: quiet at rest, alive when seen (user choice, 23/09).
+   Grey line icon with one brand-coloured accent, on two soft overlapping circles like the balls of the logo.
+   When a card scrolls in (.reveal.in) the circles swell, the lines draw themselves, the accent pops.
+   Each icon has its own small hover/tap move. Reduced motion: the finished icon, no movement. ---- */
+.vicon{display:block;width:76px;height:76px;flex:0 0 auto;margin:-6px 0 0 -8px}
+.vicon svg{width:100%;height:100%;display:block;overflow:visible}
+.home-value:nth-child(-n+2) .vicon{width:96px;height:96px}
+.vicon .d{stroke-dasharray:1;stroke-dashoffset:0}
+.vicon .blob,.vicon .a,.vicon .beat,.vicon .bb,.vicon .wg{transform-box:fill-box;transform-origin:center}
+.vicon .sw,.vicon .rf{transform-box:fill-box;transform-origin:50% 100%}
+.home-value:nth-child(1) .vicon{--k:0}
+.home-value:nth-child(2) .vicon{--k:1}
+.home-value:nth-child(3) .vicon{--k:2}
+.home-value:nth-child(4) .vicon{--k:3}
+.home-value:nth-child(5) .vicon{--k:4}
+.home-value:nth-child(6) .vicon{--k:5}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes vBlob{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes vDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes vFill{from{opacity:0}to{opacity:1}}
+  @keyframes vPop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+  @keyframes vBeat{0%,100%{transform:scale(1)}20%{transform:scale(1.28)}40%{transform:scale(1)}60%{transform:scale(1.18)}}
+  @keyframes vBob{0%,100%{transform:translateY(0)}45%{transform:translateY(-2.2px)}}
+  @keyframes vWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}60%{transform:rotate(6deg)}}
+  @keyframes vSway{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}65%{transform:rotate(7deg)}}
+  @keyframes vLift{0%,100%{transform:translateY(0)}40%{transform:translateY(-1.6px)}}
+  @keyframes vDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-2.5px,2.5px)}}
+  .js .home-value.in .vicon .blob{animation:vBlob .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--k)*.14s)}
+  .js .home-value.in .vicon .b2{animation-delay:calc(var(--k)*.14s + .12s)}
+  .js .home-value.in .vicon .d{animation:vDraw 1s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--k)*.14s + .3s + var(--i,0)*.12s)}
+  .js .home-value.in .vicon .f{animation:vFill .6s both;animation-delay:calc(var(--k)*.14s + .9s)}
+  .js .home-value.in .vicon .a{animation:vPop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--k)*.14s + 1.15s)}
+  :is(.home-value:hover,.home-value:active) .vicon .beat{animation:vBeat .95s ease both}
+  :is(.home-value:hover,.home-value:active) .vicon .bb{animation:vBob .55s ease both}
+  :is(.home-value:hover,.home-value:active) .vicon .bb2{animation-delay:.14s}
+  :is(.home-value:hover,.home-value:active) .vicon .bb3{animation-delay:.28s}
+  :is(.home-value:hover,.home-value:active) .vicon .wg{animation:vWig .7s ease both}
+  :is(.home-value:hover,.home-value:active) .vicon .rd{animation:vDraw .6s cubic-bezier(.6,0,.2,1) both}
+  :is(.home-value:hover,.home-value:active) .vicon .sw{animation:vSway 1.1s ease both}
+  :is(.home-value:hover,.home-value:active) .vicon .rf{animation:vLift .6s ease both}
+  :is(.home-value:hover,.home-value:active) .vicon .b2{animation:vDrift 1.2s ease both}
+}
+/* ---- 11. Footer: one entry per centre ---- */
+.footer-centres{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.footer-centres li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name tel" "addr tel";column-gap:18px;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-centres li:last-child{border-bottom:0;padding-bottom:0}
+.footer-centres b{grid-area:name;color:#fff;font-weight:700}
+.footer-centres span{grid-area:addr;color:rgba(255,255,255,.75);font-size:14px;line-height:1.5}
+.footer-centres a{grid-area:tel;display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;white-space:nowrap}
+.footer-centres a:hover{color:#8DC63F}
+/* ---- 12. Phones: shorter pages, thumb-sized actions ---- */
+/* the call bar at the bottom already offers the phones, so the top bar goes */
+@media (max-width:1023px){
+  .topbar{display:none}
+}
+.svc-swipe-hint{display:none}
+@media (max-width:639px){
+  /* homepage values: a 2 by 2 grid, icon and title */
+  .home-values-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .home-value,.home-value:nth-child(-n+2){grid-column:auto;flex-direction:column;align-items:flex-start;padding:18px 16px;gap:12px;border-radius:20px}
+  .home-value .preview-value-copy p{display:none}
+  .preview-value-copy h3,.home-value:nth-child(-n+2) h3{font-size:15px;line-height:1.35;margin:0}
+  .vicon,.home-value:nth-child(-n+2) .vicon{width:62px;height:62px;margin:-4px 0 0 -6px}
+  /* homepage therapies: one swipeable row */
+  .home-refined .svc-intro{text-align:left}
+  .svc-swipe-hint{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:13px;font-weight:600;color:#58595B}
+  .home-services .svc-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px 0;padding:6px 20px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .home-services .svc-rail::-webkit-scrollbar{display:none}
+  .home-services .svc-rail>a{flex:0 0 84%;scroll-snap-align:center}
+  .home-services .svc-body{padding:2.6rem 1.25rem 1.4rem}
+  .home-services .svc-body>p{display:block}
+  .home-refined .svc-card .svc-body h3{font-size:20px}
+  /* centres (homepage and contact): small photo, name, address, call button */
+  .home-refined .location-photos>.preview-centre,.contact-refined .location-photos>.contact-centre{grid-template-columns:92px minmax(0,1fr);grid-template-areas:"photo place" "photo address" "phone action";gap:4px 16px;padding-block:22px}
+  .location-photo{align-self:start;margin:0}
+  .location-photo img{aspect-ratio:1/1;border-radius:10px}
+  .home-refined .location-photos .preview-centre h3,.contact-refined .location-photos .contact-centre h3{font-size:24px;line-height:1.25}
+  .home-refined .location-photos .preview-centre>p,.contact-refined .location-photos .contact-centre>address{font-size:13px;line-height:1.55;margin:0}
+  .home-refined .location-photos .preview-centre>.preview-phone,.contact-refined .location-photos .contact-centre>.contact-phone{justify-self:start;align-self:center;margin-top:14px;padding:0 16px;min-height:44px;border:1.5px solid #8DC63F;border-radius:999px;font-size:15px;font-weight:700}
+  .home-refined .location-photos .preview-centre>.preview-phone::before,.contact-refined .location-photos .contact-centre>.contact-phone::before{content:"";width:15px;height:15px;margin-right:8px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z'/%3E%3C/svg%3E") center/contain no-repeat}
+  .home-refined .location-photos .preview-centre>.preview-centre-link,.contact-refined .location-photos .contact-centre>.contact-map{justify-self:end;align-self:center;margin-top:14px}
+  /* therapies page: compact entries, one-line index */
+  .therapy-photo{aspect-ratio:16/9;max-height:190px}
+  .therapies-refined .therapy-topics{display:none}
+  .therapy-copy p[id]{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .therapy-entry-link{gap:18px;padding-block:24px}
+  /* the long button on the homepage steps stays on one line */
+  .home-refined .preview-section-link .preview-button{padding-inline:22px;font-size:14px}
+}
+@media (max-width:800px){
+  .therapies-directory-layout>*,.therapies-guide{min-width:0}
+  .therapies-guide ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);gap:0 18px}
+  .therapies-guide ul::-webkit-scrollbar{display:none}
+  .therapies-guide a{white-space:nowrap}
+}
+/* the pinned therapies rail on desktop: cards fade out at the screen edges instead of being cut */
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .js .home-refined .svc-stage{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%)}
+}
+/* ---- 13. About page ---- */
+@media (min-width:701px){
+  .about-manifesto-layout>div:first-child{position:sticky;top:120px;align-self:start}
+  .about-timeline{margin-top:112px}
+}
+/* the timeline turns vertical on phones: readable text instead of three 11px columns */
+@media (max-width:700px){
+  .about-timeline .tl-items{grid-template-columns:1fr;gap:26px;padding-left:34px}
+  .about-timeline .tl-line{left:.55rem;right:auto;top:.4rem;bottom:.4rem;width:2px;height:auto}
+  .about-timeline .tl-line::after{transform:scaleY(var(--p,1));transform-origin:top}
+  .about-timeline .tl-item::before,.about-timeline .tl-item::after{top:.35rem;left:-30px}
+  .about-timeline .tl-place{font-size:14px;margin-top:6px}
+}
+/* the years counter keeps its width while it counts */
+.home-years [data-count]{font-variant-numeric:tabular-nums;min-width:0}
+/* ---- 14. Contact and adult pages ---- */
+/* contact hero: only our own storefront; the neighbours' signs (with their phone numbers) on the right stay out of frame */
+.contact-hero>div>img{width:140%;max-width:none;right:auto;object-position:0% 50%}
+@media (max-width:700px){
+  .contact-hero>div>img{width:170%;object-position:0% 50%}
+}
+.adult-refined .adult-crop{aspect-ratio:4/5;object-position:8% 50%}
+/* only the desk half of the room: no children's furniture in the adult page */
+/* ---- 15. Motion: calm but alive; nothing moves when the visitor prefers less motion ---- */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes sysHeroIn{from{transform:scale(1.07)}to{transform:scale(1)}}
+  @keyframes sysUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  /* the hero photo settles in, the words follow one after the other */
+  .js :is(.home-hero,.about-hero,.therapies-hero,.speech-hero,.specialty-hero) :is(.hero-plane,.hero-fg) img,.js :is(.assessment-hero,.contact-hero,.adult-hero)>div>img{animation:sysHeroIn 1.8s var(--ease) both}
+  .js :is(.home-hero,.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) .reveal.in>*{animation:sysUp .75s var(--ease) both}
+  .js :is(.home-hero,.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) .reveal.in>:nth-child(2){animation-delay:.08s}
+  .js :is(.home-hero,.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) .reveal.in>:nth-child(3){animation-delay:.16s}
+  .js :is(.home-hero,.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) .reveal.in>:nth-child(4){animation-delay:.24s}
+  .js :is(.home-hero,.about-hero,.therapies-hero,.speech-hero,.specialty-hero,.assessment-hero,.contact-hero,.adult-hero) .reveal.in>:nth-child(n+5){animation-delay:.32s}
+  /* cards lift a little under the pointer */
+  .home-value{transition:transform .25s var(--ease),box-shadow .25s}
+  .home-value:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(88,89,91,.45)}
+}
+/* ---- 16. FAQ, site-wide: answers open smoothly, the + turns into × ---- */
+:root{interpolate-size:allow-keywords}
+:is(.speech-faq,.specialty-faq,.assessment-faq) details[open] summary::after,:is(.speech-faq,.specialty-faq,.assessment-faq) summary::after{content:"+";transition:transform .35s var(--ease),color .2s}
+:is(.speech-faq,.specialty-faq,.assessment-faq) details[open] summary::after{transform:rotate(45deg);color:var(--accent,#8DC63F)}
+@media (prefers-reduced-motion:no-preference){
+  :is(.speech-faq,.specialty-faq,.assessment-faq) details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+  :is(.speech-faq,.specialty-faq,.assessment-faq) details[open]::details-content{block-size:auto}
+}
+/* ---- 17. Therapy pages: depth and guidance (assets/therapy-motion.js adds the elements and the classes) ---- */
+/* 1. hero: calm depth (the words move a little faster than the photo) and a short rule in the specialty colour under the title */
+.tm-hero-copy{position:relative;translate:0 calc(var(--hp,0) * -70px)}
+.tm-rule{display:block;width:72px;height:3px;border-radius:2px;background:var(--accent);margin:-2px 0 22px;transform-origin:left}
+@media (max-width:700px){
+  .tm-rule{width:56px;margin-bottom:16px}
+}
+/* 2. «Πότε»: signs light up in order; counter and bar beside them (desktop, where the intro stays in view) */
+.tm-progress{display:none}
+@media (min-width:1024px){
+  .tm-progress{display:flex;align-items:center;gap:18px;margin-top:30px}
+  .tm-count{font-family:Comfortaa,system-ui,sans-serif;color:#58595B;white-space:nowrap}
+  .tm-count b{font-size:44px;font-weight:700;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+  .tm-count i{font-style:normal;font-size:17px;margin-left:8px;opacity:.8}
+  .tm-bar{flex:1;height:3px;border-radius:3px;background:rgba(88,89,91,.16);overflow:hidden;max-width:220px}
+  .tm-bar em{display:block;height:100%;background:var(--accent);transform:scaleX(.1);transform-origin:left;transition:transform .5s var(--ease)}
+  .tm-on .tm-steps>li{opacity:.5;transition:opacity .45s var(--ease)}
+  .tm-on .tm-steps>li:is(.is-on,.is-past){opacity:1}
+}
+.tm-steps>li>span{transition:color .35s}
+.tm-steps>li:is(.is-on,.is-past)>span{color:var(--accent);font-weight:700}
+.tm-steps>li{position:relative}
+.tm-steps>li::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.tm-steps>li.is-on::before{transform:scaleX(1)}
+/* 3. domains: the row being read */
+.tm-row :is(.specialty-number,.speech-area-number){transition:color .4s}
+.tm-row.is-on :is(.specialty-number,.speech-area-number){color:var(--accent)}
+/* colour only: the numbers never move, the columns stay straight */
+/* 4a. dark section photo opens from the bottom, like a curtain */
+@media (prefers-reduced-motion:no-preference){
+  .js .tm-curtain .depth-clip{clip-path:inset(100% 0 0 0 round var(--r-leaf));transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+  .js .tm-curtain.tm-in .depth-clip{clip-path:inset(0 0 0 0 round var(--r-leaf))}
+}
+/* 4b. step rules draw in, one after the other */
+.tm-rules>*{position:relative}
+.tm-rules>*::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease);transition-delay:calc(var(--k,0) * .18s)}
+.tm-rules.tm-in>*::before{transform:scaleX(1)}
+.specialty-refined .specialty-process-list li:first-child::before{display:none}
+.specialty-refined .specialty-process-layout:not(:has(.specialty-photo)) .specialty-process-list li:first-child::before{display:block}
+/* 5. titles rise word by word */
+.tm-words .tm-w{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .5s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--w) * 45ms)}
+.tm-words.tm-show .tm-w{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes tmRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .js .tm-rule{animation:tmRule .9s var(--ease) .55s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .tm-hero-copy{translate:none}
+}
+/* ---- 18. Alignment: the intro line of «Τομείς» sits on the same column as the descriptions below it (was 4px off: two different grids) ---- */
+@media (min-width:1001px){
+  .specialty-focus-heading{grid-template-columns:65px minmax(0,1fr) minmax(0,1.1fr);column-gap:32px}
+  .specialty-focus-heading h2{grid-column:1/3}
+  .specialty-focus-heading p{grid-column:3;max-width:none}
+  .speech-areas-heading{grid-template-columns:65px minmax(0,1fr) minmax(0,1.1fr);column-gap:32px}
+  .speech-areas-heading h2{grid-column:1/3}
+  .speech-areas-heading p:not(.speech-eyebrow){grid-column:3;max-width:none}
+}
+/* ---- Opus 1 fixes, 26/09/2026: tools as short bullet lists inside the assessment accordions ---- */
+main.assessment-refined .assessment-faq ul.assessment-tools{list-style:none;margin:0;padding:0 40px 18px 0;display:grid;gap:12px}
+main.assessment-refined .assessment-faq ul.assessment-tools li{position:relative;padding-left:22px;font-size:15px;line-height:1.75}
+main.assessment-refined .assessment-faq ul.assessment-tools li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:#8DC63F}
+main.assessment-refined .assessment-faq ul.assessment-tools b{font-weight:650}
+@media (max-width:700px){
+  main.assessment-refined .assessment-faq ul.assessment-tools{padding-right:0}
+  main.assessment-refined .assessment-faq ul.assessment-tools li{font-size:14px}
+}
+/* team intro: a few words in the section's green, like the heading */
+main .about-team-intro p .about-accent{color:#8DC63F}
+/* home «Σας προβληματίζει κάτι…»: key phrases in the light green used on dark sections */
+main .home-question .home-accent{font-style:normal;color:#8DC63F}
+/* ---- Αξιολόγηση «Η διαδικασία, βήμα βήμα», 29/09/2026: dark grey like the other dark sections, steps light up one by one ---- */
+main.assessment-refined .assessment-process{background:#58595B;color:#fff}
+main.assessment-refined .assessment-process h2,main.assessment-refined .assessment-process h3,main.assessment-refined .assessment-process p{color:#fff}
+main.assessment-refined .assessment-process .assessment-section-heading p{color:rgba(255,255,255,.85)}
+main.assessment-refined .assessment-steps li{border-top-color:rgba(255,255,255,.22);position:relative;transition:opacity .45s var(--ease)}
+main.assessment-refined .assessment-steps li:first-child{border-top-color:rgba(255,255,255,.22)}
+main.assessment-refined .assessment-steps li::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:#8DC63F;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+main.assessment-refined .assessment-step-number{color:rgba(255,255,255,.7);transition:color .35s}
+main.assessment-refined .assessment-steps li p{color:rgba(255,255,255,.88)}
+/* with the script: the step being read is bright and green, the ones below wait dimmer */
+main.assessment-refined.as-on .assessment-steps li{opacity:.45}
+main.assessment-refined.as-on .assessment-steps li:is(.is-on,.is-past){opacity:1}
+main.assessment-refined .assessment-steps li:is(.is-on,.is-past) .assessment-step-number{color:#8DC63F;font-weight:700}
+main.assessment-refined .assessment-steps li.is-on::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){
+  main.assessment-refined.as-on .assessment-steps li{opacity:1}
+}
+/* ---- Λογοθεραπεία «Πότε να απευθυνθείτε», 30/09/2026: dark grey like the process steps on Αξιολόγηση ---- */
+main.speech-refined .speech-concerns{background:#58595B;color:#fff;position:relative}
+main.speech-refined .speech-concerns h2,main.speech-refined .speech-concerns h3,main.speech-refined .speech-concerns p{color:#fff}
+main.speech-refined .speech-concerns .speech-concerns-intro>p:not(.speech-context-note){color:rgba(255,255,255,.88)}
+main.speech-refined .speech-concerns .speech-context-note{color:rgba(255,255,255,.8);border-left-color:#8DC63F}
+main.speech-refined .speech-concerns .speech-text-link{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+main.speech-refined .speech-concerns .speech-text-link:hover{border-bottom-color:#8DC63F}
+main.speech-refined .speech-concerns .speech-observations li{border-top-color:rgba(255,255,255,.22)}
+main.speech-refined .speech-concerns .speech-observations li>span{color:rgba(255,255,255,.7)}
+main.speech-refined .speech-concerns .speech-observations p{color:rgba(255,255,255,.88)}
+main.speech-refined .speech-concerns .tm-count{color:#fff}
+main.speech-refined .speech-concerns .tm-count i{opacity:.75}
+main.speech-refined .speech-concerns .tm-bar{background:rgba(255,255,255,.22)}
+main.speech-refined .speech-concerns .speech-observations li:is(.is-on,.is-past)>span{color:#8DC63F}
+/* the same quiet ring as the grey block on the homepage; overflow:clip keeps the sticky intro working */
+main.speech-refined .speech-concerns{overflow:clip}
+main.speech-refined .speech-concerns::before{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.13);border-radius:50%;left:-145px;top:-110px;box-shadow:0 0 0 48px rgba(255,255,255,.025),0 0 0 96px rgba(255,255,255,.02);pointer-events:none}
+/* ---- Εργοθεραπεία, Ειδική Αγωγή, Ψυχοθεραπεία «Πότε να απευθυνθείτε», 30/09/2026: same dark grey as Λογοθεραπεία ---- */
+main.specialty-refined .specialty-signs{background:#58595B;color:#fff;position:relative;overflow:clip}
+main.specialty-refined .specialty-signs::before{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.13);border-radius:50%;left:-145px;top:-110px;box-shadow:0 0 0 48px rgba(255,255,255,.025),0 0 0 96px rgba(255,255,255,.02);pointer-events:none}
+main.specialty-refined .specialty-signs h2,main.specialty-refined .specialty-signs h3,main.specialty-refined .specialty-signs p{color:#fff}
+main.specialty-refined .specialty-signs .specialty-signs-intro>p:not(.specialty-context-note){color:rgba(255,255,255,.88)}
+main.specialty-refined .specialty-signs .specialty-context-note{color:rgba(255,255,255,.8);border-left-color:#8DC63F}
+main.specialty-refined .specialty-signs .specialty-text-link{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+main.specialty-refined .specialty-signs .specialty-text-link:hover{border-bottom-color:#8DC63F}
+main.specialty-refined .specialty-signs .specialty-signs-list li{border-top-color:rgba(255,255,255,.22)}
+main.specialty-refined .specialty-signs .specialty-signs-list li>span{color:rgba(255,255,255,.7)}
+main.specialty-refined .specialty-signs .specialty-signs-list li:is(.is-on,.is-past)>span{color:var(--accent,#8DC63F)}
+main.specialty-refined .specialty-signs .specialty-signs-list p{color:rgba(255,255,255,.88)}
+main.specialty-refined .specialty-signs .tm-count{color:#fff}
+main.specialty-refined .specialty-signs .tm-count i{opacity:.75}
+main.specialty-refined .specialty-signs .tm-bar{background:rgba(255,255,255,.22)}
+/* the occupational red is a touch brighter on the dark grey only (numbers, rule, counter), so it reads like the blue and orange */
+main.specialty-occupational .specialty-signs{--accent:#F5484E}
+/* ---- Therapies page (κεντρική): scroll effects, see therapies-motion.js ---- */
+@media (prefers-reduced-motion:no-preference){
+  /* 1. a card opens: rule, photo, symbol */
+  .tp-on .therapy-photo{clip-path:inset(calc(100% - 3px) 0 0 0);transition:clip-path .95s cubic-bezier(.7,0,.2,1) .2s}
+  .tp-on .therapy-photo::after{transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .tp-on .therapy-symbol{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.55,.5,1) .9s}
+  .tp-on .tp-in .therapy-photo{clip-path:inset(0 0 0 0)}
+  .tp-on .tp-in .therapy-photo::after{transform:scaleX(1)}
+  .tp-on .tp-in .therapy-symbol{transform:scale(1)}
+  /* 2. depth: the photo is a little larger than its frame and travels inside it */
+  .tp-on .therapy-photo img{scale:1.1;translate:0 var(--py,0px)}
+  /* 3. the ring around the symbol fills while the card is being read (--fill 0 to 1, set on the card); the list shows the therapy in its colour */
+  .tp-on .therapy-symbol::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--therapy-color) calc(var(--fill,0) * 1turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
+  .tp-on .therapies-guide a{position:relative;transition:color .3s}
+  .tp-on .therapies-guide a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--therapy-color);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+  .tp-on .therapies-nav-dot{transition:transform .4s var(--ease)}
+  .tp-on .therapies-guide li.is-on a{color:var(--ink-strong)}
+  .tp-on .therapies-guide li.is-on a::after{transform:scaleX(1)}
+  .tp-on .therapies-guide li.is-on .therapies-nav-dot{transform:scale(1.8)}
+}
+/* Θεραπείες hero: fewer words on the photo, the heading in two tones as on the homepage, and the photo keeps its colours:
+   the scrim sits only behind the text (left on wide screens, bottom on narrow ones) */
+.therapies-hero-accent{display:block;color:#8DC63F;font-size:.8em;line-height:1.15;margin-top:6px}
+.therapies-hero h1,.therapies-refined .therapies-hero-copy{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 22px rgba(0,0,0,.3)}
+.therapies-refined .therapies-hero-copy{max-width:520px}
+@media (min-width:1200px){
+  .therapies-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(35,36,34,.82) 0%,rgba(35,36,34,.68) 36%,rgba(35,36,34,.2) 60%,rgba(35,36,34,0) 78%),linear-gradient(0deg,rgba(35,36,34,.3) 0%,rgba(35,36,34,0) 45%)}
+  /* the photo is drawn a little larger from the left edge, so the coloured boxes sit beside the words, not under them */
+  .therapies-hero .hero-plane img{width:120%;max-width:none}
+}
+@media (min-width:701px) and (max-width:1199px){
+  .therapies-hero>div{min-height:600px}
+  .therapies-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.7) 40%,rgba(35,36,34,.12) 72%,rgba(35,36,34,0) 100%)}
+}
+@media (max-width:700px){
+  /* a taller photo on the phone: the top of it stays free of words */
+  .therapies-hero>div{min-height:560px}
+  .therapies-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.72) 48%,rgba(35,36,34,.14) 78%,rgba(35,36,34,0) 100%)}
+}
+/* «Η προσέγγισή μας»: one child, its own route. Seven therapy symbols, a line that passes through some of them.
+   Settled state (no JS, reduced motion): the whole route drawn, its three symbols in full colour. */
+/* user's choice 08/12/2026: the bright brand green here, as in the hero title, not the darker text green */
+.therapies-accent{color:#8DC63F}
+.therapies-way{display:block;width:100%;max-width:460px;height:auto;margin-top:36px;overflow:visible}
+.tw-plan{fill:none;stroke:#58595B;stroke-opacity:.32;stroke-width:2;stroke-linecap:round;stroke-dasharray:.5 8}
+.tw-route{fill:none;stroke:url(#twg);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.tw-bg{fill:#fff}
+.tw-c{fill:var(--c);fill-opacity:.15}
+.tw-i{fill:none;stroke:var(--c);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.tw-r .tw-c{fill-opacity:1}
+.tw-r .tw-i{stroke:#fff}
+@media (max-width:600px){.therapies-way{margin-top:26px}}
+@media (prefers-reduced-motion:no-preference){
+  .tp-on .tw-pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .55s cubic-bezier(.3,1.55,.5,1);transition-delay:calc(var(--k) * 70ms)}
+  .tp-on .tw-in .tw-pop{transform:scale(1)}
+  .tp-on .tw-c{transition:fill-opacity .35s}
+  .tp-on .tw-i{transition:stroke .35s}
+  /* a symbol on the route takes its full colour when the line reaches it */
+  .tp-on .tw-r:not(.is-on) .tw-c{fill-opacity:.15}
+  .tp-on .tw-r:not(.is-on) .tw-i{stroke:var(--c)}
+  .tp-on .tw-in .tw-r.is-on .tw-pop{transform:scale(1.16);transition-delay:0s}
+}
+/* the list «Οι θεραπείες μας»: a little larger (user's request 08/12/2026); it was 12px everywhere */
+.therapies-guide a{font-size:14.5px;line-height:1.6}
+/* the list column is a little wider, so the longest name stays on one line at the larger size */
+@media (min-width:1051px){.therapies-directory-layout{grid-template-columns:262px minmax(0,1fr);gap:52px}}
+.therapies-nav-dot{width:7px;height:7px;flex-basis:7px}
+@media (max-width:800px){.therapies-guide a{font-size:13px}}
+/* Συμβουλευτική γονέων (08/12/2026): the page colour is grey, the same grey as the text and the dark section, so the
+   effects of the therapy pages could not be seen here. The emphasis colour on this page is the brand green; grey stays
+   the colour of the therapy itself (the symbol). Set on the sections, because the script writes --accent inline on main. */
+main.specialty-consulting>section{--accent:#8DC63F}
+.specialty-accent{color:#8DC63F}
+.specialty-consulting .specialty-intro-copy h2 .specialty-accent{display:block}
+/* the colour of the title is carried by a word, so the short rule under it is not drawn on this page */
+.specialty-consulting .tm-rule{display:none}
+.specialty-consulting .specialty-intro-copy b{font-weight:600;color:#26282A}
+.specialty-consulting .specialty-dark b{font-weight:600;color:#fff}
+/* hero: the photo keeps its colours, the scrim sits only behind the words (same rule as the Θεραπείες hero) */
+.specialty-consulting .specialty-hero h1,.specialty-consulting .specialty-hero-copy>p,.specialty-consulting .specialty-hero-link{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 22px rgba(0,0,0,.3)}
+.specialty-consulting .specialty-hero-copy>p{max-width:540px}
+@media (min-width:1200px){
+  .specialty-consulting .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(35,36,34,.82) 0%,rgba(35,36,34,.68) 36%,rgba(35,36,34,.2) 60%,rgba(35,36,34,0) 78%),linear-gradient(0deg,rgba(35,36,34,.3) 0%,rgba(35,36,34,0) 45%)}
+}
+@media (min-width:701px) and (max-width:1199px){
+  .specialty-consulting .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.7) 40%,rgba(35,36,34,.12) 72%,rgba(35,36,34,0) 100%)}
+}
+@media (max-width:700px){
+  .specialty-consulting .specialty-hero>div{min-height:540px}
+  .specialty-consulting .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.72) 48%,rgba(35,36,34,.14) 78%,rgba(35,36,34,0) 100%)}
+}
+/* the symbol of the therapy on the photo, as on the cards of the Θεραπείες page; the ring fills while the photo
+   comes up the screen (--p from the page's scroll progress; 1 without JS and with reduced motion) */
+.specialty-symbol{position:absolute;left:18px;bottom:18px;z-index:1;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--specialty-color);color:#fff;box-shadow:0 0 0 3px #fff}
+.specialty-symbol svg{width:26px;height:26px}
+.specialty-symbol::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(var(--specialty-color) calc(var(--p,1) * 1turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
+@media (prefers-reduced-motion:no-preference){
+  .js .specialty-symbol{scale:clamp(.4,calc(.4 + var(--p,1) * 4),1);opacity:clamp(0,calc(var(--p,1) * 8),1)}
+}
+@media (max-width:700px){
+  .specialty-symbol{left:14px;bottom:14px;width:48px;height:48px}
+  .specialty-symbol svg{width:22px;height:22px}
+  .specialty-symbol::after{inset:-8px}
+}
+/* «Θέματα»: its own light ground, and the row being read is marked: green number, a green line drawn on its border */
+main.specialty-consulting .specialty-focus{background:#f5f5f5}
+.specialty-consulting .tm-row{position:relative}
+.specialty-consulting .tm-row::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+/* two short rows can be in the reading band together: only the lower one (the one just reached) is marked */
+.specialty-consulting .tm-row.is-on:not(:has(~ .tm-row.is-on))::before{transform:scaleX(1)}
+.specialty-consulting .tm-row h3{transition:color .4s}
+.specialty-consulting .tm-row.is-on:not(:has(~ .tm-row.is-on)) h3{color:#26282A}
+.specialty-consulting .tm-row.is-on:not(:has(~ .tm-row.is-on)) .specialty-number{font-weight:600}
+.specialty-consulting .tm-row.is-on:has(~ .tm-row.is-on) .specialty-number{color:#58595B}
+/* «Από τη συζήτηση στην εφαρμογή»: three numbered stops on one line. Each stop turns green and its line draws when
+   the reading reaches it (--p on the list from the page's scroll progress, --k = the step). Larger text than before. */
+.specialty-consulting .specialty-process-list li{--on:clamp(0,calc((var(--p,1) * 3 - var(--k,0)) * 5),1);padding-top:38px}
+.specialty-consulting .specialty-process-list .specialty-number{display:grid;place-items:center;position:absolute;left:0;top:-18px;z-index:1;width:36px;height:36px;border-radius:50%;margin:0;padding:0;border:1.5px solid rgba(255,255,255,.55);background:#58595B;color:#fff;font-size:13px;font-weight:700;letter-spacing:0;line-height:1;box-shadow:inset 0 0 0 20px rgb(141 198 63 / var(--on))}
+.specialty-consulting .specialty-process-list .specialty-number{border-color:color-mix(in srgb,#8DC63F calc(var(--on) * 100%),rgba(255,255,255,.55));color:color-mix(in srgb,#1E2A0E calc(var(--on) * 100%),#fff)}
+.specialty-consulting .specialty-process-list.tm-rules>li::before{display:block;transform:scaleX(clamp(0,calc(var(--p,1) * 3 - var(--k,0)),1));transition:transform .2s linear;transition-delay:0s}
+.specialty-consulting .specialty-process-list h3{font-size:20px}
+.specialty-consulting .specialty-process-list p{font-size:15px;line-height:1.8}
+.specialty-consulting .specialty-process-layout>h2{margin-bottom:58px}
+@media (max-width:800px){
+  .specialty-consulting .specialty-process-layout>h2{margin-bottom:26px}
+  .specialty-consulting .specialty-process-list li{margin-top:52px}
+  .specialty-consulting .specialty-process-list li:first-child{margin-top:40px}
+}
+/* Παιγνιοθεραπεία (09/12/2026): the same devices as the Συμβουλευτική page, in the orange of the therapy. Every rule is
+   under .specialty-play, because the Ψυχοθεραπεία page has the same colour and symbol and must not change.
+   The orange is used only on large elements (titles, numbers, lines, fills), never on paragraph text.
+   --accent is otherwise written only by therapy-motion.js: set here too, so the colour is not lost without JS. */
+main.specialty-play{--accent:var(--specialty-color)}
+.specialty-play .specialty-accent{color:var(--specialty-color)}
+.specialty-play .specialty-intro-copy h2 .specialty-accent{display:block}
+/* the colour of the intro title is carried by its second line, so the short rule under the h1 is not drawn on this page */
+.specialty-play .tm-rule{display:none}
+.specialty-play .specialty-intro-copy b{font-weight:600;color:#26282A}
+.specialty-play .specialty-dark b{font-weight:600;color:#fff}
+/* hero: the photo keeps its colours, the scrim sits only behind the words (same rule as the Συμβουλευτική hero) */
+.specialty-play .specialty-hero h1,.specialty-play .specialty-hero-copy>p,.specialty-play .specialty-hero-link{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 22px rgba(0,0,0,.3)}
+.specialty-play .specialty-hero-copy>p{max-width:540px}
+@media (min-width:1200px){
+  .specialty-play .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(35,36,34,.82) 0%,rgba(35,36,34,.68) 36%,rgba(35,36,34,.2) 60%,rgba(35,36,34,0) 78%),linear-gradient(0deg,rgba(35,36,34,.3) 0%,rgba(35,36,34,0) 45%)}
+}
+@media (min-width:701px) and (max-width:1199px){
+  .specialty-play .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.7) 40%,rgba(35,36,34,.12) 72%,rgba(35,36,34,0) 100%)}
+}
+/* the height of every other therapy hero (the old 475px of .layout-play would win otherwise) */
+.specialty-play .specialty-hero>div{min-height:520px}
+@media (max-width:700px){
+  .specialty-play .specialty-hero>div{min-height:540px}
+  /* phone: the shelf with the figures above the words; the corner with the seat is the photo of the intro */
+  .specialty-play .specialty-hero .hero-plane img{object-position:70% center}
+  .specialty-play .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.72) 48%,rgba(35,36,34,.14) 78%,rgba(35,36,34,0) 100%)}
+}
+/* intro photo: the same room as the hero, cut on its left corner (the egg seat, the soft toys, the boxes with the games);
+   the same 4/5 frame on the phone, so that the two frames of the room differ at every width */
+.specialty-play .specialty-photo img{aspect-ratio:4/5;object-position:14% 50%}
+/* «Πότε…»: only the line of the note takes the colour of the page */
+main.specialty-play .specialty-signs .specialty-context-note{border-left-color:var(--accent)}
+/* «Τι δουλεύουμε με το παιδί»: its own light ground, four rows in one column (no offset on the even rows), and the row
+   being read is marked: orange number, an orange line drawn on its border, darker title. One row at a time. */
+main.specialty-play .specialty-focus{background:#f5f5f5}
+main.specialty-play .specialty-domains>li:nth-child(even){margin-top:0}
+.specialty-play .tm-row{position:relative}
+.specialty-play .tm-row::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.specialty-play .tm-row.is-on:not(:has(~ .tm-row.is-on))::before{transform:scaleX(1)}
+.specialty-play .tm-row h3{transition:color .4s}
+.specialty-play .tm-row.is-on:not(:has(~ .tm-row.is-on)) h3{color:#26282A}
+.specialty-play .tm-row.is-on:not(:has(~ .tm-row.is-on)) .specialty-number{font-weight:600}
+.specialty-play .tm-row.is-on:has(~ .tm-row.is-on) .specialty-number{color:#58595B}
+/* without the script no row is ever «being read»: all four numbers take the colour, so the section is not left grey */
+main.specialty-play:not(.tm-on) .specialty-domains .specialty-number{color:var(--specialty-color)}
+/* reduced motion: the line of the row being read is shown at once, it is not drawn */
+@media (prefers-reduced-motion:reduce){
+  .specialty-play .tm-row::before{transition:none}
+}
+/* «Πώς προχωράμε μαζί σας»: three numbered stops on one line, as on the Συμβουλευτική page, in orange.
+   position:relative is stated here: otherwise it comes only from the script's .tm-rules and the circles pile up without JS. */
+.specialty-play .specialty-process-list li{position:relative;--on:clamp(0,calc((var(--p,1) * 3 - var(--k,0)) * 5),1);padding-top:38px}
+.specialty-play .specialty-process-list .specialty-number{display:grid;place-items:center;position:absolute;left:0;top:-18px;z-index:1;width:36px;height:36px;border-radius:50%;margin:0;padding:0;border:1.5px solid rgba(255,255,255,.55);background:#58595B;color:#fff;font-size:13px;font-weight:700;letter-spacing:0;line-height:1;box-shadow:inset 0 0 0 20px rgb(247 148 29 / var(--on))}
+.specialty-play .specialty-process-list .specialty-number{border-color:color-mix(in srgb,#F7941D calc(var(--on) * 100%),rgba(255,255,255,.55));color:color-mix(in srgb,#26282A calc(var(--on) * 100%),#fff)}
+.specialty-play .specialty-process-list.tm-rules>li::before{display:block;transform:scaleX(clamp(0,calc(var(--p,1) * 3 - var(--k,0)),1));transition:transform .2s linear;transition-delay:0s}
+.specialty-play .specialty-process-list h3{font-size:20px}
+.specialty-play .specialty-process-list p{font-size:15px;line-height:1.8}
+.specialty-play .specialty-process-layout>h2{margin-bottom:58px}
+@media (max-width:800px){
+  .specialty-play .specialty-process-layout>h2{margin-bottom:26px}
+  .specialty-play .specialty-process-list li{margin-top:52px}
+  .specialty-play .specialty-process-list li:first-child{margin-top:40px}
+}
+/* Ομάδες Κοινωνικών Δεξιοτήτων (09/12/2026): the same devices as the Παιγνιοθεραπεία page, in the green of the groups.
+   Every rule is under .specialty-social, so no other page changes.
+   --accent is otherwise written only by therapy-motion.js: set here too, so the colour is not lost without JS. */
+main.specialty-social{--accent:var(--specialty-color)}
+.specialty-social .specialty-accent{color:var(--specialty-color)}
+/* two-colour titles of the intro and of «Το σπιτάκι»: the green part starts on its own line (no single word left behind) */
+.specialty-social .specialty-intro-copy h2 .specialty-accent,.specialty-social .specialty-dark h2 .specialty-accent{display:block}
+/* the colour of the title is carried by its first word, so the short rule under the h1 is not drawn on this page */
+.specialty-social .tm-rule{display:none}
+.specialty-social .specialty-intro-copy b{font-weight:600;color:#26282A}
+.specialty-social .specialty-dark b{font-weight:600;color:#fff}
+/* hero: the photo keeps its colours, the scrim sits only behind the words (same rule as the Παιγνιοθεραπεία hero) */
+.specialty-social .specialty-hero h1,.specialty-social .specialty-hero-copy>p,.specialty-social .specialty-hero-link{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 22px rgba(0,0,0,.3)}
+.specialty-social .specialty-hero-copy>p{max-width:540px}
+@media (min-width:1200px){
+  .specialty-social .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(35,36,34,.82) 0%,rgba(35,36,34,.68) 36%,rgba(35,36,34,.2) 60%,rgba(35,36,34,0) 78%),linear-gradient(0deg,rgba(35,36,34,.3) 0%,rgba(35,36,34,0) 45%)}
+}
+@media (min-width:1024px){
+  /* the photo is drawn a little larger from the left edge (as on the Θεραπείες hero): the printer and the cables leave the
+     frame on the right, and the children's tables come out from under the words. From 1024px, so the cut does not jump at 1200px */
+  .specialty-social .specialty-hero .hero-plane img{width:112%;max-width:none}
+}
+@media (min-width:701px) and (max-width:1199px){
+  /* the scrim reaches a little higher than on the Παιγνιοθεραπεία hero: the green «Ομάδες» sits on a bright window with a green frame */
+  .specialty-social .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.74) 42%,rgba(35,36,34,.58) 58%,rgba(35,36,34,.12) 82%,rgba(35,36,34,0) 100%)}
+}
+@media (max-width:700px){
+  .specialty-social .specialty-hero>div{min-height:540px}
+  /* phone: the shelf with the games, the windows and the children's tables; the desk stays out of the frame */
+  .specialty-social .specialty-hero .hero-plane img{object-position:16% center}
+  /* the scrim stays dark up to the first line of the title (the green «Ομάδες» was lost on the green window frame); the shelf and the window above keep their colours */
+  .specialty-social .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.76) 50%,rgba(35,36,34,.62) 68%,rgba(35,36,34,.2) 88%,rgba(35,36,34,0) 100%)}
+}
+/* intro photo: the sitting room of the groups, in the same 4/5 frame on every width (in 6/5 the desk and the printer come in).
+   The source is 3:2, so a 4/5 frame always shows its full height: ceiling and strip light on top, cut grey chairs bottom left.
+   The photo is therefore drawn larger from a point low in the frame: the light and the chairs leave the frame; the six balloons,
+   the sofa, the books and the clock stay whole. `scale` is used because `transform` belongs to the scroll depth
+   (.js .depth-clip img: scale(1.1) and a travel of 15px each way). 1.386 = 1.26 × 1.1, so the cut is the same with the script,
+   without it and with reduced motion (where that transform is switched off). 1.386 is the value that fits: at 1.34 the
+   tip of the light and the edge of a chair come back, at 1.43 the yellow balloon and the end of the sofa are cut.
+   The frame stays covered at both ends of the travel down to 360px; at 320px it is short by half a pixel only at the very
+   start of the travel, when the photo is still below the screen. */
+.specialty-social .specialty-intro-layout .specialty-photo img{aspect-ratio:4/5;object-position:50% 50%;scale:1.386;transform-origin:51% 85%}
+@media (prefers-reduced-motion:no-preference){
+  .js .specialty-social .specialty-intro-layout .specialty-photo img{scale:1.26}
+}
+/* «Τι δουλεύουμε στην ομάδα»: its own light ground with the usual top spacing, and the row being read is marked:
+   green number, a green line drawn on its border, darker title. One row at a time. */
+main.specialty-social .specialty-focus{background:#f5f5f5}
+.specialty-social .tm-row{position:relative}
+.specialty-social .tm-row::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.specialty-social .tm-row.is-on:not(:has(~ .tm-row.is-on))::before{transform:scaleX(1)}
+.specialty-social .tm-row h3{transition:color .4s}
+.specialty-social .tm-row.is-on:not(:has(~ .tm-row.is-on)) h3{color:#26282A}
+.specialty-social .tm-row.is-on:not(:has(~ .tm-row.is-on)) .specialty-number{font-weight:600}
+.specialty-social .tm-row.is-on:has(~ .tm-row.is-on) .specialty-number{color:#58595B}
+/* without the script no row is ever «being read»: all four numbers take the colour, so the section is not left grey */
+main.specialty-social:not(.tm-on) .specialty-domains .specialty-number{color:var(--specialty-color)}
+/* «Το σπιτάκι»: the kitchen of the flat, cut so that the mixer on the left stays whole and the yellow door closes the right */
+.specialty-social .specialty-dark .specialty-photo img{object-position:62% 50%}
+/* three points, not steps: no numbers. Each point has a dot sitting on its line; the line is drawn and the dot lights up
+   green as the reading reaches the point (--p from the scroll progress of the list, --k the index written by the script).
+   Without JS and with reduced motion --p is 1: three full lines, three lit dots.
+   position:relative is stated here: otherwise it comes only from the script's .tm-rules. */
+.specialty-social .specialty-process-list li{position:relative;--on:clamp(0,calc((var(--p,1) * 3 - var(--k,0)) * 5),1);padding-top:30px;margin-top:36px}
+.specialty-social .specialty-dark .specialty-process-list>li::before{content:"";display:block;position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent);transform:scaleX(clamp(0,calc(var(--p,1) * 3 - var(--k,0)),1));transform-origin:left;transition:transform .2s linear;transition-delay:0s}
+.specialty-social .specialty-process-list .specialty-number{display:block;position:absolute;left:0;top:-8px;z-index:1;width:15px;height:15px;border-radius:50%;margin:0;padding:0;font-size:0;line-height:0;border:1.5px solid rgba(255,255,255,.6);background:#58595B;box-shadow:inset 0 0 0 8px rgb(141 198 63 / var(--on)),0 0 0 5px rgb(141 198 63 / calc(var(--on) * .28));transition:box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.specialty-social .specialty-process-list .specialty-number{border-color:color-mix(in srgb,#8DC63F calc(var(--on) * 100%),rgba(255,255,255,.6))}
+.specialty-social .specialty-process-list h3{font-size:20px}
+.specialty-social .specialty-process-list p{font-size:15px;line-height:1.8}
+/* reduced motion: nothing is drawn or faded, the settled state is shown at once */
+@media (prefers-reduced-motion:reduce){
+  .specialty-social .tm-row::before,.specialty-social .tm-row h3{transition:none}
+  .specialty-social .specialty-dark .specialty-process-list>li::before,.specialty-social .specialty-process-list .specialty-number{transition:none}
+}
+
+main.specialty-psychotherapy{--accent:var(--specialty-color)}
+.specialty-psychotherapy .specialty-accent{display:block;color:var(--accent)}
+.specialty-psychotherapy .tm-rule{display:none}
+.specialty-psychotherapy .specialty-hero .hero-plane img{object-position:50% 75%}
+.specialty-psychotherapy .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.86),rgba(26,27,25,.79) 54%,transparent 84%),linear-gradient(0deg,rgba(26,27,25,.25),transparent 52%)}
+.specialty-psychotherapy .specialty-hero-copy>p{max-width:530px;text-wrap:balance}
+.specialty-psychotherapy .specialty-hero-copy{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.32)}
+.specialty-psychotherapy .specialty-intro-copy .specialty-accent{color:#AB5400}
+.specialty-psychotherapy .specialty-intro-copy h2{font-size:clamp(26px,3vw,40px);line-height:1.2}
+main.specialty-psychotherapy .specialty-signs .specialty-context-note{border-left-color:var(--accent);color:#fff;font-size:14px}
+main.specialty-psychotherapy .specialty-signs .specialty-signs-list li>span{color:#fff}
+main.specialty-psychotherapy .specialty-signs .specialty-signs-list li:is(.is-on,.is-past)>span{color:#FFCB86}
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .specialty-psychotherapy .tm-steps>li:not(.is-on,.is-past){opacity:.86}
+}
+main.specialty-psychotherapy .specialty-focus{background:#FFF5EA}
+.specialty-psychotherapy .specialty-domains>li{position:relative;opacity:1}
+.specialty-psychotherapy .specialty-domains .tm-row .specialty-number{color:#58595B;transition:none}
+@media (prefers-reduced-motion:no-preference){
+  .specialty-psychotherapy .specialty-domains>li.is-reading::before{content:"";position:absolute;inset:-1px 0 auto;height:3px;background:var(--accent);transform-origin:left;animation:tmRule .95s cubic-bezier(.3,.1,.25,1)}
+  .specialty-psychotherapy .specialty-domains>li.is-reading h3{color:#26282A}
+  .specialty-psychotherapy .specialty-domains>li.is-reading .specialty-number{color:#AB5400;font-weight:600}
+}
+main.specialty-psychotherapy .specialty-dark .specialty-process-layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:start;gap:clamp(36px,6vw,90px)}
+main.specialty-psychotherapy .specialty-dark .specialty-process-layout>h2{margin:0}
+main.specialty-psychotherapy .specialty-dark .specialty-process-layout .specialty-process-list{display:block;--circle:48px}
+main.specialty-psychotherapy .specialty-dark .specialty-process-layout .specialty-process-list>li{position:relative;margin:0;padding:0 0 42px calc(var(--circle) + var(--gutter,22px));border:0;opacity:1;--step:calc(var(--p,1) * 2.9 - var(--k,0));--on:1}
+@supports (opacity:round(up,.5,1)){
+  .specialty-psychotherapy .specialty-process-list .specialty-number{--on:clamp(0,round(up,var(--step),1),1)}
+}
+main.specialty-psychotherapy .specialty-dark .specialty-process-list>li:last-child{padding-bottom:0}
+.specialty-psychotherapy .specialty-process-list>li::before{content:none}
+.specialty-psychotherapy .specialty-process-list>li:not(:last-child)::after{content:"";position:absolute;top:var(--circle);bottom:0;left:calc(var(--circle) / 2 - 1px);width:2px;background:linear-gradient(var(--accent),var(--accent)) top / 100% clamp(0%,calc((var(--step) - .16) * 120%),100%) no-repeat,rgba(255,255,255,.32)}
+.specialty-psychotherapy .specialty-process-list .specialty-number{display:grid;place-items:center;position:absolute;top:0;left:0;width:var(--circle);height:var(--circle);padding:0;border-radius:50%;border:2px solid #fff;font-size:16px;font-weight:700;line-height:1;background:color-mix(in srgb,var(--accent) calc(var(--on) * 100%),transparent);border-color:color-mix(in srgb,var(--accent) calc(var(--on) * 100%),#fff);color:color-mix(in srgb,#26282A calc(var(--on) * 100%),#fff)}
+.specialty-psychotherapy .specialty-process-list h3{font-size:20px;line-height:1.4}
+.specialty-psychotherapy .specialty-process-list p{font-size:15px;line-height:1.8}
+.specialty-psychotherapy .specialty-process-list strong{font-weight:700;color:white}
+@media (max-width:1199px){
+  .specialty-psychotherapy .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.84),rgba(26,27,25,.79) 61%,transparent 100%)}
+}
+@media (max-width:900px){
+  main.specialty-psychotherapy .specialty-dark .specialty-process-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .specialty-psychotherapy .specialty-hero>div{min-height:540px}
+  .specialty-psychotherapy .specialty-hero .hero-plane img{object-position:30% center}
+  .specialty-psychotherapy .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(26,27,25,.9),rgba(26,27,25,.77) 62%,rgba(26,27,25,.64) 73%,transparent 98%)}
+  .specialty-psychotherapy .specialty-hero h1{font-size:clamp(30px,8.7vw,36px)}
+  main.specialty-psychotherapy .specialty-dark .specialty-process-layout .specialty-process-list{--circle:38px;--gutter:14px}
+  .specialty-psychotherapy .specialty-process-list h3{font-size:18px}
+}
+
+/* ---- Adult diagnosis (Διάγνωση αυτισμού σε ενήλικες) ---- */
+main.adult-refined{--accent:var(--specialty-color,#8DC63F)}
+main.adult-refined .tm-rule{display:none}
+main.adult-refined .specialty-accent{color:var(--accent)}
+main.adult-refined .specialty-hero .specialty-accent,
+main.adult-refined .specialty-signs .specialty-accent,
+main.adult-refined .adult-process .specialty-accent,
+main.adult-refined .specialty-close .specialty-accent{display:block}
+main.adult-refined .specialty-hero .hero-plane img{width:135%;max-width:none;right:auto;object-position:0% 44%}
+main.adult-refined .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.88) 0%,rgba(26,27,25,.8) 48%,rgba(26,27,25,.42) 62%,transparent 82%),linear-gradient(0deg,rgba(26,27,25,.3) 0%,transparent 52%)}
+main.adult-refined .specialty-hero-copy{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+main.adult-refined .specialty-hero-copy>p{max-width:540px;text-wrap:balance}
+main.adult-refined .adult-intro .specialty-intro-layout{align-items:start;gap:clamp(36px,6vw,84px)}
+main.adult-refined .adult-intro-cta{margin-top:10px}
+main.adult-refined .adult-scope-card{background:#F6F7F3;border:1px solid rgba(88,89,91,.14);border-radius:var(--r-leaf);padding:clamp(26px,3.2vw,38px)}
+main.adult-refined .adult-scope-title{font-family:Comfortaa,system-ui,sans-serif;font-size:21px;font-weight:700;line-height:1.3;color:#26282A;margin:0 0 18px}
+main.adult-refined .adult-scope-card .specialty-domains{display:block;margin:0;padding:0}
+main.adult-refined .adult-scope-card .specialty-domains>li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid rgba(88,89,91,.16);opacity:1}
+main.adult-refined .adult-scope-card .specialty-domains>li:last-child{border-bottom:0;padding-bottom:0}
+main.adult-refined .adult-scope-card .specialty-domains>li>div{display:block}
+main.adult-refined .adult-scope-card .specialty-domains .specialty-number{font-size:16px;font-weight:600;line-height:1.5;color:#58595B;padding:0;border:0;transition:color .3s var(--ease)}
+main.adult-refined .adult-scope-card .specialty-domains .tm-row.is-on .specialty-number{color:var(--green-text,#4F7A1F)}
+main.adult-refined .adult-scope-card .specialty-domains h4{font-family:Comfortaa,system-ui,sans-serif;font-size:17px;font-weight:700;line-height:1.35;color:#26282A;margin:0 0 4px}
+main.adult-refined .adult-scope-card .specialty-domains p{font-size:14.5px;line-height:1.7;color:#47494B;margin:0}
+main.adult-refined .specialty-signs{background:#313336;scroll-margin-top:calc(var(--hdr,72px) + 16px)}
+main.adult-refined .specialty-signs .specialty-context-note{border-left-color:var(--accent);color:#fff;font-size:14px}
+main.adult-refined .specialty-signs .specialty-signs-list li>span{color:rgba(255,255,255,.78)}
+main.adult-refined .specialty-signs .specialty-signs-list li:is(.is-on,.is-past)>span{color:var(--accent)}
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  main.adult-refined .tm-steps>li:not(.is-on,.is-past){opacity:.86}
+}
+main.adult-refined .adult-process{background:#FBF7F0;scroll-margin-top:calc(var(--hdr,72px) + 16px)}
+main.adult-refined .adult-process-layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:start;gap:clamp(36px,6vw,90px)}
+main.adult-refined .adult-process-head{position:sticky;top:120px}
+main.adult-refined .adult-process-head h2{margin:0 0 16px}
+main.adult-refined .adult-process-head p{font-size:16px;line-height:1.75;color:#47494B;margin:0;max-width:340px}
+main.adult-refined .adult-process .specialty-process-list{display:block;--circle:46px}
+main.adult-refined .adult-process .specialty-process-list>li{position:relative;display:block;margin:0;padding:0 0 40px calc(var(--circle) + var(--gutter,22px));border:0;opacity:1;--step:calc(var(--p,1) * 3.9 - var(--k,0));--on:1}
+@supports (opacity:round(up,.5,1)){
+  main.adult-refined .adult-process .specialty-process-list .specialty-number{--on:clamp(0,round(up,var(--step),1),1)}
+}
+main.adult-refined .adult-process .specialty-process-list>li:last-child{padding-bottom:0}
+main.adult-refined .adult-process .specialty-process-list>li::before{content:none}
+main.adult-refined .adult-process .specialty-process-list>li:not(:last-child)::after{content:"";position:absolute;top:var(--circle);bottom:0;left:calc(var(--circle) / 2 - 1px);width:2px;background:linear-gradient(var(--accent),var(--accent)) top / 100% clamp(0%,calc((var(--step) - .16) * 120%),100%) no-repeat,rgba(88,89,91,.24)}
+main.adult-refined .adult-process .specialty-process-list .specialty-number{display:grid;place-items:center;position:absolute;top:0;left:0;width:var(--circle);height:var(--circle);padding:0;border-radius:50%;border:2px solid #58595B;font-size:15px;font-weight:700;line-height:1;background:color-mix(in srgb,var(--accent) calc(var(--on) * 100%),#FBF7F0);border-color:color-mix(in srgb,var(--accent) calc(var(--on) * 100%),#58595B);color:color-mix(in srgb,#26282A calc(var(--on) * 100%),#58595B)}
+main.adult-refined .adult-process .specialty-process-list h3{font-size:20px;line-height:1.35;color:#26282A;margin:0 0 8px}
+main.adult-refined .adult-process .specialty-process-list p{font-size:15.5px;line-height:1.8;color:#3F4143;margin:0}
+main.adult-refined .adult-process .specialty-process-list strong{font-weight:700;color:#26282A}
+main.adult-refined .adult-confidentiality-note{margin:36px 0 0;padding:16px 20px;border-left:3px solid var(--accent);background:#FFFFFF;border-radius:0 12px 12px 0;font-size:15px;line-height:1.75;color:#303234}
+main.adult-refined .adult-confidentiality-note strong{color:#26282A}
+main.adult-refined .specialty-close{background:#F3ECDE}
+main.adult-refined .specialty-close .specialty-text-link{color:var(--green-text,#4F7A1F);border-bottom-color:rgba(79,122,31,.4)}
+main.adult-refined .specialty-close .specialty-text-link:hover{border-bottom-color:var(--green-text,#4F7A1F)}
+@media (max-width:1199px){
+  main.adult-refined .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.86),rgba(26,27,25,.78) 60%,transparent 100%)}
+}
+@media (max-width:900px){
+  main.adult-refined .adult-process-layout{grid-template-columns:minmax(0,1fr)}
+  main.adult-refined .adult-process-head{position:static}
+}
+@media (max-width:700px){
+  main.adult-refined .specialty-hero>div{min-height:540px}
+  main.adult-refined .specialty-hero .hero-plane img{width:100%;object-position:34% 48%}
+  main.adult-refined .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(26,27,25,.92),rgba(26,27,25,.78) 62%,rgba(26,27,25,.64) 74%,transparent 98%)}
+  main.adult-refined .specialty-hero h1{font-size:clamp(30px,8.5vw,36px)}
+  main.adult-refined .adult-process .specialty-process-list{--circle:38px;--gutter:14px}
+  main.adult-refined .adult-process .specialty-process-list h3{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  main.adult-refined .adult-scope-card .specialty-domains .specialty-number{transition:none}
+  main.adult-refined .adult-scope-card .specialty-domains .specialty-number{color:var(--green-text,#4F7A1F)}
+}
+
+/* ---- Assessment (Αξιολόγηση παιδιού) ---- */
+main.assessment-refined{--accent:#8DC63F}
+main.assessment-refined .assessment-accent{color:#8DC63F}
+main.assessment-refined .assessment-hero .assessment-accent,
+main.assessment-refined .assessment-intro-copy h2 .assessment-accent{display:block;font-weight:700}
+main.assessment-refined .assessment-hero .hero-plane img{object-position:50% 62%}
+main.assessment-refined .assessment-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.88) 0%,rgba(26,27,25,.78) 46%,rgba(26,27,25,.34) 64%,transparent 84%),linear-gradient(0deg,rgba(26,27,25,.3) 0%,transparent 52%)}
+main.assessment-refined .assessment-hero .reveal{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+main.assessment-refined .assessment-hero-copy{max-width:540px;margin:18px 0 0;text-wrap:balance}
+main.assessment-refined .assessment-hero-link{color:#fff;margin-top:26px}
+main.assessment-refined .assessment-parent-note{border-left-color:#8DC63F;background:#F6F7F3;padding:16px 20px;border-radius:0 12px 12px 0;color:#2F3133}
+main.assessment-refined .assessment-process{scroll-margin-top:calc(var(--hdr,72px) + 16px)}
+main.assessment-refined.as-on .assessment-steps li{opacity:1}
+main.assessment-refined.as-on .assessment-steps li :is(h3,.assessment-step-number,p,.assessment-step-link){transition:opacity .45s var(--ease)}
+main.assessment-refined.as-on .assessment-steps li:not(.is-on,.is-past) :is(h3,.assessment-step-number){opacity:.55}
+main.assessment-refined.as-on .assessment-steps li:not(.is-on,.is-past) :is(p,.assessment-step-link){opacity:.84}
+main.assessment-refined .assessment-step-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:4px 0;border-bottom:1.5px solid rgba(255,255,255,.38);font-size:14px;font-weight:600;color:#fff;transition:border-color .2s}
+main.assessment-refined .assessment-step-link:hover{border-bottom-color:#8DC63F}
+main.assessment-refined .assessment-toolkit{background:#F6F7F3;scroll-margin-top:calc(var(--hdr,72px) + 16px)}
+main.assessment-refined .assessment-toolkit-intro,
+main.assessment-refined .assessment-faq-intro{position:sticky;top:120px;align-self:start}
+main.assessment-refined .assessment-toolkit-hint{font-size:14px;color:var(--green-text,#4F7A1F);font-weight:600;margin-top:6px}
+main.assessment-refined .assessment-toolkit-cards{display:grid;gap:14px;border:0}
+main.assessment-refined .assessment-toolkit-cards details{background:#fff;border:1px solid rgba(88,89,91,.14);border-radius:var(--r-leaf-sm,18px);overflow:hidden;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+main.assessment-refined .assessment-toolkit-cards details[open]{border-color:color-mix(in srgb,var(--tool-color,#8DC63F) 55%,rgba(88,89,91,.2));box-shadow:0 16px 32px -26px rgba(38,40,42,.4)}
+main.assessment-refined .assessment-toolkit-cards summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;min-height:72px}
+main.assessment-refined .assessment-toolkit-cards summary::after{margin-left:4px;align-self:center}
+main.assessment-refined .assessment-toolkit-cards details[open] summary::after{color:var(--tool-color,#8DC63F)}
+main.assessment-refined .tool-badge{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--tool-color,#8DC63F);background:color-mix(in srgb,var(--tool-color,#8DC63F) 12%,#fff);color:#26282A;transition:background-color .3s var(--ease),color .3s var(--ease)}
+main.assessment-refined .tool-badge svg{width:20px;height:20px}
+main.assessment-refined .assessment-toolkit-cards details[open] .tool-badge:not(.tool-badge-multi){background:var(--tool-color,#8DC63F);color:var(--tool-ink,#26282A)}
+main.assessment-refined .tool-badge-multi{border-color:rgba(88,89,91,.28);background:#F6F7F3}
+main.assessment-refined .assessment-toolkit-cards details[open] .tool-badge-multi{border-color:#8DC63F;background:#fff}
+main.assessment-refined .tool-head{display:grid;gap:4px;min-width:0}
+main.assessment-refined .tool-title{font-family:Comfortaa,system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1.3;color:#26282A}
+main.assessment-refined .tool-preview{font-size:13.5px;font-weight:450;line-height:1.5;color:#58595B}
+main.assessment-refined .assessment-toolkit-cards details[open] .tool-preview{display:none}
+main.assessment-refined .tool-body{padding:0 22px 22px 82px}
+main.assessment-refined .assessment-toolkit-cards ul.assessment-tools{padding:0;gap:12px}
+main.assessment-refined .assessment-toolkit-cards ul.assessment-tools li{font-size:15px;line-height:1.75;color:#3F4143}
+main.assessment-refined .assessment-toolkit-cards ul.assessment-tools li::before{background:var(--tool-color,#8DC63F)}
+main.assessment-refined .assessment-toolkit-cards ul.assessment-tools b{color:#26282A;font-weight:700}
+main.assessment-refined .tool-note{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--tool-color,#8DC63F);background:#F6F7F3;border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.7;color:#303234}
+main.assessment-refined .tool-note strong{color:#26282A}
+main.assessment-refined .tool-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:4px 0;border-bottom:1.5px solid rgba(79,122,31,.38);font-size:14px;font-weight:600;color:var(--green-text,#4F7A1F);transition:border-color .2s}
+main.assessment-refined .tool-link:hover{border-bottom-color:var(--green-text,#4F7A1F)}
+main.assessment-refined .assessment-bring{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+main.assessment-refined .assessment-bring li{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:18px;padding:0;border:0;opacity:1;transform:none;font-size:17px;line-height:1.65;color:rgba(255,255,255,.92)}
+main.assessment-refined .assessment-bring li::before{content:none}
+main.assessment-refined .assessment-bring li strong{color:#fff;font-weight:700}
+main.assessment-refined .assessment-bring .bring-check{--lit:clamp(0,calc((var(--p,1) * 1.2 - var(--at,0)) * 8),1);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid color-mix(in srgb,#8DC63F calc(var(--lit) * 100%),rgba(255,255,255,.55));background:color-mix(in srgb,#8DC63F calc(var(--lit) * 100%),transparent);color:color-mix(in srgb,#26282A calc(var(--lit) * 100%),#fff);transition:background-color .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease)}
+main.assessment-refined .assessment-bring .bring-check svg{width:18px;height:18px}
+@media (max-width:900px){
+  main.assessment-refined .assessment-toolkit-intro,
+  main.assessment-refined .assessment-faq-intro{position:static}
+}
+@media (max-width:700px){
+  main.assessment-refined .assessment-hero>div{min-height:520px}
+  main.assessment-refined .assessment-hero .hero-plane img{object-position:62% 58%}
+  main.assessment-refined .assessment-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(26,27,25,.92) 0%,rgba(26,27,25,.78) 60%,rgba(26,27,25,.6) 74%,transparent 96%)}
+  main.assessment-refined .assessment-toolkit-cards summary{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:16px}
+  main.assessment-refined .tool-badge{width:36px;height:36px}
+  main.assessment-refined .tool-badge svg{width:17px;height:17px}
+  main.assessment-refined .tool-title{font-size:16.5px}
+  main.assessment-refined .tool-preview{font-size:13px}
+  main.assessment-refined .tool-body{padding:0 16px 18px 16px}
+  main.assessment-refined .assessment-bring li{grid-template-columns:34px minmax(0,1fr);gap:14px;font-size:15.5px}
+  main.assessment-refined .assessment-bring .bring-check{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  main.assessment-refined.as-on .assessment-steps li :is(h3,.assessment-step-number,p,.assessment-step-link),
+  main.assessment-refined .assessment-bring .bring-check,
+  main.assessment-refined .tool-badge{transition:none}
+}
+
+/* ---- Speech therapy (Λογοθεραπεία) ---- */
+main.speech-refined{--specialty-color:#8DC63F;--accent:#8DC63F}
+main.speech-refined :is(a,summary):focus-visible{outline-color:var(--green-text)}
+main.speech-refined .speech-faq summary:focus-visible{outline-offset:1px}
+main.speech-refined :is(.speech-hero,.speech-concerns,.speech-practice) a:focus-visible{outline-color:#fff}
+main.speech-refined .tm-rule{display:none}
+main.speech-refined .speech-accent{color:var(--specialty-color)}
+main.speech-refined .speech-hero h1 .speech-accent,
+main.speech-refined .speech-intro h2 .speech-accent,
+main.speech-refined .speech-practice h2 .speech-accent{display:block;font-size:1em;font-weight:700}
+main.speech-refined .speech-hero .hero-plane img{width:128%;max-width:none;object-position:0% 52%}
+main.speech-refined .speech-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.88) 0%,rgba(26,27,25,.76) 48%,rgba(26,27,25,.24) 72%,transparent 90%),linear-gradient(0deg,rgba(26,27,25,.3) 0%,transparent 52%)}
+main.speech-refined .speech-hero-content{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.32)}
+main.speech-refined .speech-hero-copy{max-width:560px;text-wrap:balance}
+main.speech-refined .speech-intro-copy h2{font-size:clamp(26px,3vw,40px);line-height:1.2}
+main.speech-refined .speech-intro h2 .tm-w{font-size:inherit;font-weight:inherit}
+main.speech-refined .speech-photo .depth-box{position:relative}
+main.speech-refined .speech-photo img{aspect-ratio:4/5;object-position:100% 60%}
+main.speech-refined .specialty-symbol{color:#26282A}
+main.speech-refined .speech-concerns{scroll-margin-top:calc(var(--hdr,72px) + 16px)}
+main.speech-refined .speech-concerns .speech-context-note{font-size:14px;line-height:1.8;color:#fff;border-left-color:#8DC63F}
+main.speech-refined .speech-concerns .speech-observations li>span{color:#fff}
+main.speech-refined .speech-concerns .speech-observations li:is(.is-on,.is-past)>span{color:#B9E27E}
+main.speech-refined .speech-concerns .speech-observations p{font-size:15px;line-height:1.75}
+@media (prefers-reduced-motion:no-preference){
+  main.speech-refined.tm-on .tm-steps>li:not(.is-on,.is-past){opacity:.86}
+}
+@media (prefers-reduced-motion:reduce){
+  main.speech-refined .speech-concerns .tm-progress{display:none}
+  main.speech-refined .speech-observations>li{opacity:1;transition:none}
+  main.speech-refined .speech-observations>li::before{content:none}
+  main.speech-refined .speech-concerns .speech-observations>li:is(.is-on,.is-past)>span{color:#fff;font-weight:400;transition:none}
+}
+main.speech-refined .speech-areas{background:#F6F7F3}
+main.speech-refined .speech-area-list>li .speech-area-number{color:var(--green-text);transition:none}
+@media (prefers-reduced-motion:no-preference){
+  main.speech-refined .speech-area-list>li{position:relative}
+  main.speech-refined .speech-area-list .tm-row .speech-area-number{color:#58595B}
+  main.speech-refined .speech-area-list>li.is-reading::before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--specialty-color);transform-origin:left;animation:tmRule .95s cubic-bezier(.3,.1,.25,1)}
+  main.speech-refined .speech-area-list>li.is-reading h3{color:#26282A}
+  main.speech-refined .speech-area-list>li.is-reading .speech-area-number{color:var(--green-text);font-weight:600}
+}
+main.speech-refined .speech-inline-link{color:var(--green-text,#4F7A1F);font-weight:600;border-bottom:1.5px solid rgba(79,122,31,.4);padding-bottom:1px;transition:border-color .2s}
+main.speech-refined .speech-inline-link:hover{border-bottom-color:var(--green-text,#4F7A1F)}
+main.speech-refined .speech-practice{scroll-margin-top:calc(var(--hdr,72px) + 16px)}
+main.speech-refined .speech-practice-layout{grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:start;gap:clamp(36px,6vw,90px)}
+main.speech-refined .speech-practice-intro h2{margin:0 0 20px}
+main.speech-refined .speech-team-note{font-size:15px;line-height:1.8;color:rgba(255,255,255,.88);margin:0;max-width:440px}
+main.speech-refined .speech-practice-points{list-style:none;margin:0;padding:0;display:block;--circle:48px}
+main.speech-refined .speech-practice-points>li{position:relative;margin:0;padding:0 0 42px calc(var(--circle) + var(--gutter,22px));border:0;opacity:1;--step:calc(var(--p,1) * 2.9 - var(--k,0));--on:1}
+@supports (opacity:round(up,.5,1)){
+  main.speech-refined .speech-practice-points .speech-step-number{--on:clamp(0,round(up,var(--step),1),1)}
+}
+main.speech-refined .speech-practice-points>li:last-child{padding-bottom:0}
+main.speech-refined .speech-practice-points>li::before{content:none}
+main.speech-refined .speech-practice-points>li:not(:last-child)::after{content:"";position:absolute;top:var(--circle);bottom:0;left:calc(var(--circle) / 2 - 1px);width:2px;background:linear-gradient(#8DC63F,#8DC63F) top / 100% clamp(0%,calc((var(--step) - .16) * 120%),100%) no-repeat,rgba(255,255,255,.32)}
+main.speech-refined .speech-practice-points .speech-step-number{display:grid;place-items:center;position:absolute;top:0;left:0;width:var(--circle);height:var(--circle);padding:0;border-radius:50%;border:2px solid #fff;font-family:Comfortaa,system-ui,sans-serif;font-size:16px;font-weight:700;line-height:1;background:color-mix(in srgb,#8DC63F calc(var(--on) * 100%),transparent);border-color:color-mix(in srgb,#8DC63F calc(var(--on) * 100%),#fff);color:color-mix(in srgb,#26282A calc(var(--on) * 100%),#fff)}
+main.speech-refined .speech-practice-points h3{font-size:20px;line-height:1.4;margin:0 0 10px}
+main.speech-refined .speech-practice-points p{font-size:15px;line-height:1.8;color:rgba(255,255,255,.92);margin:0}
+main.speech-refined .speech-practice-points strong{font-weight:700;color:#fff}
+main.speech-refined .speech-step-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:4px 0;border-bottom:1.5px solid rgba(255,255,255,.4);font-size:14px;font-weight:600;color:#fff;transition:border-color .2s}
+main.speech-refined .speech-step-link:hover{border-bottom-color:#8DC63F}
+main.speech-refined .speech-faq-intro{position:sticky;top:120px}
+main.speech-refined .speech-faq-lead{font-size:15px;line-height:1.75;color:#58595B;margin:0;max-width:380px}
+main.speech-refined .speech-faq p{font-size:15px;line-height:1.8}
+main.speech-refined .speech-faq details[open] summary::after{color:var(--green-text,#4F7A1F)}
+main.speech-refined .speech-close p{max-width:600px}
+main.speech-refined .speech-locations{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;font-size:15px;margin-top:26px;margin-bottom:14px}
+main.speech-refined .speech-locations a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#303133;font-weight:600;text-decoration:underline;text-decoration-color:rgba(88,89,91,.35);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+main.speech-refined .speech-locations a:hover{color:var(--green-text,#4F7A1F);text-decoration-color:var(--green-text,#4F7A1F)}
+main.speech-refined .speech-locations span{color:rgba(88,89,91,.5)}
+main.speech-refined .speech-close .speech-text-link{font-size:14px}
+@media (max-width:900px){
+  main.speech-refined .speech-practice-layout{grid-template-columns:minmax(0,1fr)}
+  main.speech-refined .speech-faq-intro{position:static}
+}
+@media (min-width:768px) and (max-width:900px){
+  main.speech-refined .speech-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.88),rgba(26,27,25,.76) 62%,transparent 94%),linear-gradient(0deg,rgba(26,27,25,.3),transparent 52%)}
+}
+@media (max-width:767px){
+  main.speech-refined .speech-hero>div{min-height:520px}
+  main.speech-refined .speech-hero .hero-plane img{width:100%;height:118%;object-position:10% 100%}
+  main.speech-refined .speech-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(26,27,25,.92) 0%,rgba(26,27,25,.78) 56%,rgba(26,27,25,.62) 78%,transparent 100%)}
+  main.speech-refined .speech-photo img{aspect-ratio:4/5;object-position:100% 60%}
+  main.speech-refined .speech-concerns-intro{display:contents}
+  main.speech-refined .speech-concerns-head{order:1}
+  main.speech-refined .speech-concerns .tm-progress{order:2}
+  main.speech-refined .speech-observations{order:3}
+  main.speech-refined .speech-concerns .signs-cta{order:4;justify-self:start;margin-top:4px}
+  main.speech-refined .speech-practice-points{--circle:38px;--gutter:14px}
+  main.speech-refined .speech-practice-points h3{font-size:18px}
+  main.speech-refined .speech-locations{font-size:14px;gap:2px 8px}
+}
+@media (max-width:540px){
+  main.speech-refined .speech-locations{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:2px 26px}
+  main.speech-refined .speech-locations span{display:none}
+}
