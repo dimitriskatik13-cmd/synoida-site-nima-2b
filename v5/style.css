@@ -664,3 +664,21 @@ html.js .v2-kb .v2-say{opacity:0;transition:opacity .5s 1.7s}html.js .v2-kb:has(
  .pin .v2-pc p i svg{width:26px;height:26px}
 }
 @keyframes v2down{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+
+/* ================= Β2 στον υπολογιστή: ίδια λογική, τα νήματα φεύγουν από το χέρι του παιδιού ================= */
+.v2-cue{display:none}
+@media (min-width:900px){
+ .v2-run.pin{display:block;height:calc(var(--sh) + min(290svh,2700px))}
+ .pin .he{position:sticky;top:var(--hd,78px);z-index:4}
+ .v2-ch{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none}
+ .pin .v2-kb li a i{transition:scale .35s cubic-bezier(.3,1.5,.5,1),background-color .3s,color .3s;box-shadow:inset 0 0 0 2.5px var(--c)}
+ .pin .v2-kb li:not(.got):not(.sel) a i{background-color:#F4F4F2;color:var(--ink)}
+ .pin .v2-kb li.sel a i{scale:1.24}
+ .pin .v2-kb li.sel a span{background-size:100% 3px}
+ /* όσο κυλά η σελίδα, ο ακίνητος δείκτης δεν μετράει */
+ .pin.mv .v2-kb ul li a{opacity:1!important}
+ .pin.mv .v2-kb li:hover:not(.sel) a i{scale:1}.pin.mv .v2-kb li:hover:not(.sel) a span{background-size:0 3px}
+ .v2m .v2-cue{position:absolute;left:var(--gut);top:calc(100% + 20px);display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:var(--ink);transition:opacity .4s}
+ .v2-cue svg{width:24px;height:24px;animation:v2down 1.7s ease-in-out infinite}
+ .v2-cue.off{opacity:0}
+}
