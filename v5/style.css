@@ -652,7 +652,7 @@ html.js .v2-kb .v2-say{opacity:0;transition:opacity .5s 1.7s}html.js .v2-kb:has(
 @media (max-width:899px){
  .v2-run{display:block;background:#F4F4F2}
  .v2-run.pin{--box:calc(100svh - var(--hd,69px) - var(--cb,61px));height:calc(var(--box) + 290svh)}
- html.js .pin .he{position:sticky;top:var(--hd,69px);height:var(--box);padding:10px 0 0;overflow:clip}
+ html.js .pin .he{position:sticky;top:var(--hd,69px);height:var(--box);padding:15px 0 0;overflow:clip}
  .v2-ch{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
  .v2-after{background:#F4F4F2;padding:18px var(--gut) 36px;position:relative}
  html.js .v2-after .v2-hs{display:block;max-width:none;margin:0!important;font-size:17px}
@@ -681,4 +681,61 @@ html.js .v2-kb .v2-say{opacity:0;transition:opacity .5s 1.7s}html.js .v2-kb:has(
  .v2m .v2-cue{position:absolute;left:var(--gut);top:calc(100% + 20px);display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:var(--ink);transition:opacity .4s}
  .v2-cue svg{width:24px;height:24px;animation:v2down 1.7s ease-in-out infinite}
  .v2-cue.off{opacity:0}
+}
+
+/* ================= Β2: ξεκάθαρο ποια υπηρεσία φαίνεται. Το όνομά της παίρνει τη θέση του τίτλου, η οθόνη παίρνει το χρώμα της ================= */
+.v2-now,.v2-pc em{display:none}
+.pin .v2-now{display:grid;position:absolute;z-index:5;pointer-events:none}
+.v2-now>div{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .16s,transform .3s,visibility 0s .16s}
+.v2-now>.on{opacity:1;visibility:visible;transform:none;transition:opacity .28s .08s,transform .45s .08s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.v2m .v2-now .e{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.v2-now .e i{flex:none;display:grid;place-items:center;aspect-ratio:1;border-radius:50% 50% 50% 0;rotate:135deg;background:var(--c);color:#fff}
+.v2-now .e svg{width:56%;height:56%;rotate:-135deg}
+.v2-now>:is(:nth-child(1),:nth-child(4),:nth-child(6),:nth-child(7)) .e i{color:#26272a}
+.v2m .v2-now .n{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;color:var(--ink);letter-spacing:-.05em;line-height:1.06}
+.v2-now .n small{display:block;font-size:.56em;letter-spacing:-.035em;line-height:1.2;margin-top:.12em}
+.v2m .v2-now .d{color:var(--ink);text-wrap:balance}
+.pin .v2-ht h1,.pin .he .v2-hs{transition:opacity .25s}
+.pin.act .v2-ht h1,.pin.act .he .v2-hs{opacity:0}
+.pin .he{transition:background-color .5s}
+.pin.act .he{background-color:var(--tn,#F4F4F2)}
+.pin .v2-kb li:not(.got):not(.sel) a i{background-color:#fff!important}
+@media (max-width:899px){
+ .pin .v2-now{left:var(--gut);right:var(--gut)}
+ .v2m .v2-now .e{font-size:16px;line-height:1.3}
+ .v2-now .e i{width:30px}
+ .v2m .v2-now .n{font-size:clamp(31px,min(10vw,6.4svh),68px);margin-top:8px}
+ .v2m .v2-now .d{font-size:clamp(16px,4.5vw,22px);line-height:1.36;margin-top:7px}
+ .v2-now a{display:none!important}
+ .v2-run.pin,.v2-after{transition:background-color .5s;background-color:var(--tn,#F4F4F2)}
+ html.js .pin .v2-kb li a i{transition:scale .35s cubic-bezier(.3,1.5,.5,1),background-color .3s,color .3s}
+ html.js .pin.act .v2-kb li:not(.sel) a i{scale:.82}
+ html.js .pin .v2-kb li.sel a i{scale:1.3}
+ html.js .v2m .pin .v2-pc{margin-top:12px}
+ html.js .v2m .pin .v2-pc>*{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;grid-template:none}
+ .v2m .pin .v2-pc b{display:none}
+ .v2m .pin .v2-pc p span{margin:0;font-size:17px;font-weight:600;color:var(--ink)}
+ .v2m .pin .v2-pc a span{display:none}
+ .pin .v2-pc em{display:block;font:600 clamp(16px,4.5vw,20px)/1.2 Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+ html.js .v2m .pin .v2-pc a{background:#fff;border:2.5px solid var(--c);border-radius:99px;padding:0 20px}
+ html.js .v2m .pin .v2-pc a i{width:22px;height:22px;margin:0;border:0}
+ .v2m .pin .v2-pc p i{width:26px;height:26px;margin:0}
+}
+@media (min-width:900px){
+ .pin .v2-now{left:var(--gut);width:calc(45.5vw - var(--gut) - 10px);pointer-events:none}
+ .pin .v2-now>.on a{pointer-events:auto}
+ .v2m .v2-now .e{font-size:clamp(17px,1.35vw,24px)}
+ .v2-now .e i{width:clamp(38px,3.2vw,58px)}
+ .v2m .v2-now .n{font-size:clamp(40px,min(5vw,10.4vh),104px);margin-top:clamp(12px,2vh,24px)}
+ .v2m .v2-now .d{font-size:clamp(18px,1.6vw,30px);line-height:1.42;margin-top:clamp(12px,1.8vh,22px);max-width:27em}
+ .v2m .v2-now a{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(10px,1.8vh,22px);font-weight:700;font-size:clamp(17px,1.25vw,22px);color:var(--ink);padding:6px 0;box-shadow:inset 0 -4px 0 var(--c)}
+ .v2-now a svg{width:22px;height:22px}
+ .pin.act .v2-say{opacity:0!important;transition:opacity .2s!important}
+ /* στη λίστα μόνο μία υπηρεσία είναι δυνατή */
+ .pin .v2-kb li a span{transition:opacity .3s,background-size .35s cubic-bezier(.2,.7,.2,1)}
+ .pin.act .v2-kb li:not(.sel) a span{opacity:.5}
+ .pin.act .v2-kb li:not(.sel) a i{scale:.82}
+ .pin.act .v2-kb li.sel a i{scale:1.42}
+ .pin.act .v2-kb li.sel a span{background-size:100% 5px;font-weight:700}
+ .pin .v2-kb ul li a{opacity:1!important}
 }

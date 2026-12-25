@@ -150,22 +150,29 @@ function buildHero() { var S = HB[hv](); hero = { segs: S, end: Math.max.apply(0
 /* η γραμμή που δείχνει ο επισκέπτης δυναμώνει και πάλλεται σαν χορδή, οι άλλες ξεθωριάζουν */
 var kid = $('.v2-kb .v2-kid'), items = [], lis = kid ? $$('.v2-kb li') : [], touched = false, says = $$('.v2-say p'), act = -1, H7 = [0, 0, 0, 0, 0, 0, 0], F7 = 0, pl = 0, PX = [], PY = [];
 /* κινητό, Β2: η πρώτη οθόνη μένει ακίνητη και η κύλιση ανάβει μία μία τις θεραπείες. Κάθε βήμα: το χρώμα τρέχει στο νήμα (GO), φτάνει στο πέταλο, το παιδί αντιδρά */
-var sec = $('.v2-hero'), runway = kid && $('.v2-run'), pin = false, hdH = 0, after, ch, gh, hr = 1, sq = null, UN = 7.35, GO = .58, cue, lit = -1, hov = -1, lq = 0, mpx = -1, mpy = -1;
+var sec = $('.v2-hero'), runway = kid && $('.v2-run'), pin = false, hdH = 0, after, ch, gh, hr = 1, sq = null, UN = 7.35, GO = .3, now, h1 = $('.v2-ht h1'), CTA = ['τη Λογοθεραπεία', 'την Εργοθεραπεία', 'την Ειδική Αγωγή', 'την Ψυχοθεραπεία', 'τη Συμβουλευτική γονέων', 'τις Ομάδες', 'την Παιγνιοθεραπεία'], ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', cue, lit = -1, hov = -1, lq = 0, mpx = -1, mpy = -1;
+function makeNow() {
+  now = document.createElement('div'); now.className = 'v2-now'; now.setAttribute('aria-hidden', 'true');
+  now.innerHTML = lis.map(function (e, i) { var l = $('a', e), n = $('span', l).cloneNode(true), sm = n.querySelector('small'), t = sm ? sm.textContent : ''; if (sm) sm.remove();
+    return '<div style="--c:' + e.style.getPropertyValue('--c') + '"><p class="e"><i>' + $('i', l).innerHTML + '</i>Υπηρεσία ' + (i + 1) + ' από 7</p><p class="n">' + n.textContent.trim() + (t ? ' <small>' + t + '</small>' : '') + '</p><p class="d">' + says[i + 1].textContent + '</p><a tabindex="-1" href="' + l.getAttribute('href') + '">Δείτε ' + CTA[i] + ARR + '</a></div>'; }).join('');
+  $('.v2-ht').appendChild(now);
+}
 function setPin() {
   if (!runway) return; var w = M.clientWidth, m = w < 900, bar = document.querySelector('.callbar'), on = !red && !(m && matchMedia('(max-height:480px) and (orientation:landscape)').matches), box, need, k0, k1, hh;
-  hdH = document.querySelector('header').offsetHeight; runway.style.setProperty('--hd', hdH + 'px'); runway.style.setProperty('--cb', (bar ? bar.offsetHeight : 0) + 'px'); sec.style.removeProperty('--kw');
-  if (on && !ch) { after = document.createElement('div'); after.className = 'v2-after'; ch = document.createElement('canvas'); ch.className = 'v2-ch'; ch.setAttribute('aria-hidden', 'true'); gh = ch.getContext('2d'); cue = document.createElement('p'); cue.className = 'v2-cue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Κυλήστε για να δείτε κάθε θεραπεία'; }
+  hdH = document.querySelector('header').offsetHeight; runway.style.setProperty('--hd', hdH + 'px'); runway.style.setProperty('--cb', (bar ? bar.offsetHeight : 0) + 'px'); sec.style.removeProperty('--kw'); h1.style.minHeight = ''; if (on && !now) makeNow();
+  if (on && !ch) { after = document.createElement('div'); after.className = 'v2-after'; ch = document.createElement('canvas'); ch.className = 'v2-ch'; ch.setAttribute('aria-hidden', 'true'); gh = ch.getContext('2d'); cue = document.createElement('p'); cue.className = 'v2-cue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Κυλήστε για τις επτά υπηρεσίες μας'; }
   /* στο κινητό το κείμενο κάτω από τον τίτλο πηγαίνει μετά τη σταθερή οθόνη */
   if (on && m && !after.parentNode) { after.appendChild($('.v2-hs')); after.appendChild($('.v2-act')); runway.parentNode.insertBefore(after, runway.nextSibling); }
   if (on && m) {
-    runway.classList.add('pin'); box = sec.clientHeight; k0 = kid.getBoundingClientRect().width; need = $('.v2-kb').getBoundingClientRect().bottom - sec.getBoundingClientRect().top + 10; k1 = k0 + (box - need) / 1.223;
+    runway.classList.add('pin'); h1.style.minHeight = Math.ceil(Math.max.apply(0, $$('.v2-now>div').map(function (e) { return e.offsetHeight; }))) + 'px'; box = sec.clientHeight; k0 = kid.getBoundingClientRect().width; need = $('.v2-kb').getBoundingClientRect().bottom - sec.getBoundingClientRect().top + 10; k1 = k0 + (box - need) / 1.223;
     if (k1 < 88) on = false; else sec.style.setProperty('--kw', Math.round(Math.min(k1, w * .56, 380)) + 'px');
   } else if (on) { hh = sec.offsetHeight; if (hh + 10 > innerHeight - hdH) on = false; else { runway.style.setProperty('--sh', hh + 'px'); runway.classList.add('pin'); } }
   if (!(on && m) && after && after.parentNode) { $('.v2-ht').appendChild($('.v2-hs')); $('.v2-ht').appendChild($('.v2-act')); after.remove(); }
+  if (on) now.style.top = h1.offsetTop + 'px';
   if (on) { if (!ch.parentNode) { sec.appendChild(ch); sec.appendChild(cue); } hh = sec.clientHeight + (m ? 0 : 20); hr = Math.min(devicePixelRatio || 1, 2.5, Math.sqrt(9e6 / (w * hh))); ch.width = Math.round(w * hr); ch.height = Math.round(hh * hr); ch.style.height = hh + 'px'; }
-  else if (ch) { ch.remove(); cue.remove(); runway.classList.remove('pin'); lis.forEach(function (e) { e.classList.remove('got'); }); }
+  else if (ch) { ch.remove(); cue.remove(); h1.style.minHeight = ''; runway.classList.remove('pin'); lis.forEach(function (e) { e.classList.remove('got'); }); }
   if (pin !== on) { sq = null; lit = hov = -1; if (act >= 0) show(-1); } pin = on;
-  if (items[0]) { $('span', items[0]).textContent = pin ? 'Κυλήστε για να δείτε κάθε θεραπεία ή αγγίξτε ένα πέταλο.' : 'Αγγίξτε ένα πέταλο για κάθε θεραπεία.'; items[0].parentNode.setAttribute('aria-live', pin ? 'off' : 'polite'); }
+  if (items[0]) { $('span', items[0]).textContent = pin ? 'Κυλήστε για τις επτά υπηρεσίες μας' : 'Αγγίξτε ένα πέταλο για κάθε θεραπεία.'; items[0].parentNode.setAttribute('aria-live', pin ? 'off' : 'polite'); }
 }
 function seek(y, dt) {
   var q = clamp((y - hero.a) / hero.len, 0, 1) * UN, d, a; if (sq == null) sq = q; if (clock < hero.end) return run;
@@ -174,7 +181,7 @@ function seek(y, dt) {
   a = Math.min(6, Math.floor(sq - GO)); if (a !== lit) { lit = a; lis.forEach(function (e, j) { e.classList.toggle('got', j <= a); }); cue.classList.toggle('off', a >= 6); }
   if (hov >= 0) a = hov; if (a !== act) show(a); return sq !== q;
 }
-function show(i) { if (i === act) return; act = i; if (pin && i >= 0) kid.classList.remove('wave'); items.forEach(function (e, j) { e.classList.toggle('on', j === i + 1); if (j) lis[j - 1].classList.toggle('sel', j === i + 1); }); pl = i < 0 ? 0 : 1; if (i < 0) kid.removeAttribute('data-on'); else kid.setAttribute('data-on', i); says.forEach(function (e, j) { e.classList.toggle('on', j === i + 1); }); wake(); }
+function show(i) { if (i === act) return; act = i; if (pin && i >= 0) kid.classList.remove('wave'); items.forEach(function (e, j) { e.classList.toggle('on', j === i + 1); if (j) lis[j - 1].classList.toggle('sel', j === i + 1); }); pl = i < 0 ? 0 : 1; if (i < 0) kid.removeAttribute('data-on'); else kid.setAttribute('data-on', i); says.forEach(function (e, j) { e.classList.toggle('on', j === i + 1); }); if (runway) { runway.classList.toggle('act', i >= 0); if (now) $$('.v2-now>div').forEach(function (e, j) { e.classList.toggle('on', j === i); }); if (i < 0) M.style.removeProperty('--tn'); else M.style.setProperty('--tn', css(mix(SEVEN[i], [252, 252, 250], i === 1 || i === 4 ? .88 : .83))); } wake(); }
 function live(dt) {
   if (!kid) return false; var k = red ? 1 : 1 - Math.pow(.02, dt / 260), mv = false, j, to; for (j = 0; j < 7; j++) { to = j === act ? 1 : 0; H7[j] += (to - H7[j]) * k; if (Math.abs(to - H7[j]) < .01) H7[j] = to; else mv = true; }
   to = act < 0 ? 0 : 1; F7 += (to - F7) * k; if (Math.abs(to - F7) < .01) F7 = to; else mv = true; if (pl) { pl += dt; if (red || pl > 900) pl = 0; else mv = true; } return mv;
@@ -188,7 +195,7 @@ function drawHero(dt, y) {
     var e = clamp((clock - p.t0) / p.d, 0, 1), n = p.n(), s, i; if (p.ease) e = ss(e); s = e * p.S[n]; for (i = 0; i < n && p.S[i] < s; i++); if (i > 1) {
       var X = p.X, Y = p.Y, ww = p.w || w0, cc = p.col; if (p.id != null && kid) { var hh = H7[p.id]; ww *= 1 + .5 * hh; cc = mix(cc, [214, 215, 212], Math.round(F7 * (1 - hh) * 9) / 9 * (mob ? 0 : .82)); if (pl && p.id === act && i === n) { pluck(p, n); X = PX; Y = PY; } }
       if (pin && p.id != null) {
-        var f0 = clamp((sq - p.id - .06) / (GO - .06), 0, 1), f = Math.max(f0, H7[p.id]), L = f * p.S[n], wb = mob ? 3.7 : p.w * .82, wd = mob ? 2.1 : p.w * .45, m = 0; while (m < n && p.S[m] < L) m++;
+        var f0 = clamp((sq - p.id) / GO, 0, 1), f = Math.max(f0, H7[p.id]), L = f * p.S[n], wb = mob ? 2.8 : p.w * .55, wd = mob ? 3.6 : p.w * .85, m = 0; while (m < n && p.S[m] < L) m++;
         rope(g, X, Y, 0, i, mob ? 2 : 2.6, mix(p.col, [244, 244, 242], .3), { s0: 0, sh: 1, cap: 'round' });
         if (f > 0 && m > 1) { rope(g, X, Y, 0, m, wb + wd * H7[p.id], p.col, { s0: 0, sh: 1, cap: 'round' }); if (f0 > 0 && f0 < 1 && f === f0) { g.beginPath(); g.arc(X[m], Y[m], mob ? 6.5 : p.w * 1.35, 0, TAU); g.fillStyle = css(p.col); g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); } }
       } else rope(g, X, Y, 0, i, ww, cc, { s0: 0, sh: 1, cap: 'round' });
@@ -370,7 +377,7 @@ elRows.forEach(function (e, i) { var on = function () { hoverRow = i; wake(); },
 if (kid) {
   /* κινητό: κάρτα κάτω από τα πέταλα. Το άγγιγμα δείχνει τη θεραπεία, η κάρτα ανοίγει τη σελίδα της */
   var card = document.createElement('div'), go = function (i) { touched = true; if (pin) { var t = hero.a + (i + .8) / UN * hero.len + MT, in0 = scrollY - MT <= hero.a + hero.len + 2; if (in0) sq = i + .8; show(i); scrollTo({ top: Math.round(t), behavior: in0 ? 'instant' : 'smooth' }); wake(); return; } show(i); var o = $('span', items[i + 1]).getBoundingClientRect().bottom + 74 - innerHeight; if (o > 0) scrollBy({ top: o, behavior: red ? 'auto' : 'smooth' }); }; card.className = 'v2-pc'; card.setAttribute('aria-live', 'polite');
-  card.innerHTML = '<p class="on"><b>' + says[0].textContent + '</b><span>Αγγίξτε ένα πέταλο για κάθε θεραπεία.</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></p>' + lis.map(function (e, i) { var l = $('a', e); return '<a href="' + l.getAttribute('href') + '" style="--c:' + css(SEVEN[i]) + '"><b>' + $('span', l).textContent.replace(/\s+/g, ' ') + '</b><span>' + says[i + 1].textContent + '</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>'; }).join('');
+  card.innerHTML = '<p class="on"><b>' + says[0].textContent + '</b><span>Αγγίξτε ένα πέταλο για κάθε θεραπεία.</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></p>' + lis.map(function (e, i) { var l = $('a', e); return '<a href="' + l.getAttribute('href') + '" style="--c:' + css(SEVEN[i]) + '"><b>' + $('span', l).textContent.replace(/\s+/g, ' ') + '</b><span>' + says[i + 1].textContent + '</span><em>Δείτε ' + CTA[i] + '</em><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>'; }).join('');
   $('.v2-kb').appendChild(card); items = $$('.v2-pc>*'); setPin();
   lis.forEach(function (e, i) {
     e.addEventListener('pointerenter', function (v) { if (v.pointerType !== 'touch' && !mob && !pin) show(i); }); e.addEventListener('pointermove', function (v) { if (pin && !mob && v.pointerType !== 'touch' && (v.clientX !== mpx || v.clientY !== mpy)) { mpx = v.clientX; mpy = v.clientY; runway.classList.remove('mv'); if (hov !== i) { hov = i; wake(); } } }); e.addEventListener('focusin', function () { if ($(':focus-visible', e)) { if (pin) go(i); else show(i); } }); e.addEventListener('focusout', function () { if (!mob && !pin) show(-1); });
