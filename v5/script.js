@@ -146,27 +146,52 @@ var hv = $('.v2-hero').getAttribute('data-h'), HB = {
     p.done({ col: GREEN, t0: 0, d: 2600 }); p.on = [0, 3, 1, 4, 2, 5, 6].map(function (j, k) { return [p.S[p.n()] * k * .13 + 1, li[j]]; }); return [p];
   }
 };
-function buildHero() { var S = HB[hv](); hero = { segs: S, end: Math.max.apply(0, S.map(function (p) { return p.t0 + p.d; })), bottom: R('.v2-hero').b }; }
+function buildHero() { var S = HB[hv](); hero = { segs: S, end: Math.max.apply(0, S.map(function (p) { return p.t0 + p.d; })), bottom: pin ? R(runway).b : R('.v2-hero').b, oy: R('.v2-hero').y }; if (pin) { hero.a = R(runway).y - hdH; hero.len = runway.offsetHeight - sec.offsetHeight; } }
 /* η γραμμή που δείχνει ο επισκέπτης δυναμώνει και πάλλεται σαν χορδή, οι άλλες ξεθωριάζουν */
 var kid = $('.v2-kb .v2-kid'), items = [], lis = kid ? $$('.v2-kb li') : [], touched = false, says = $$('.v2-say p'), act = -1, H7 = [0, 0, 0, 0, 0, 0, 0], F7 = 0, pl = 0, PX = [], PY = [];
-function show(i) { if (i === act) return; act = i; items.forEach(function (e, j) { e.classList.toggle('on', j === i + 1); if (j) lis[j - 1].classList.toggle('sel', j === i + 1); }); pl = i < 0 ? 0 : 1; if (i < 0) kid.removeAttribute('data-on'); else kid.setAttribute('data-on', i); says.forEach(function (e, j) { e.classList.toggle('on', j === i + 1); }); wake(); }
+/* κινητό, Β2: η πρώτη οθόνη μένει ακίνητη και η κύλιση ανάβει μία μία τις θεραπείες. Κάθε βήμα: το χρώμα τρέχει στο νήμα (GO), φτάνει στο πέταλο, το παιδί αντιδρά */
+var sec = $('.v2-hero'), runway = kid && $('.v2-run'), pin = false, hdH = 0, after, ch, gh, hr = 1, sq = null, UN = 7.35, GO = .58;
+function setPin() {
+  if (!runway) return; var w = M.clientWidth, bar = document.querySelector('.callbar'), on = w < 900 && !red && !matchMedia('(max-height:480px) and (orientation:landscape)').matches, box, need, k0, k1;
+  hdH = document.querySelector('header').offsetHeight; runway.style.setProperty('--hd', hdH + 'px'); runway.style.setProperty('--cb', (bar ? bar.offsetHeight : 0) + 'px'); sec.style.removeProperty('--kw');
+  if (on) {
+    if (!after) { after = document.createElement('div'); after.className = 'v2-after'; ch = document.createElement('canvas'); ch.className = 'v2-ch'; ch.setAttribute('aria-hidden', 'true'); gh = ch.getContext('2d'); }
+    if (!after.parentNode) { after.appendChild($('.v2-hs')); after.appendChild($('.v2-act')); runway.parentNode.insertBefore(after, runway.nextSibling); sec.appendChild(ch); }
+    runway.classList.add('pin'); box = sec.clientHeight; k0 = kid.getBoundingClientRect().width; need = $('.v2-kb').getBoundingClientRect().bottom - sec.getBoundingClientRect().top + 10; k1 = k0 + (box - need) / 1.223;
+    if (k1 < 88) on = false; else sec.style.setProperty('--kw', Math.round(Math.min(k1, w * .56, 380)) + 'px');
+  }
+  if (!on && after && after.parentNode) { $('.v2-ht').appendChild($('.v2-hs')); $('.v2-ht').appendChild($('.v2-act')); after.remove(); ch.remove(); runway.classList.remove('pin'); }
+  if (on) { hr = Math.min(devicePixelRatio || 1, 2.5); ch.width = Math.round(w * hr); ch.height = Math.round(sec.clientHeight * hr); }
+  if (pin !== on) { sq = null; if (act >= 0) show(-1); } pin = on;
+  if (items[0]) { $('span', items[0]).textContent = pin ? 'Κυλήστε για να δείτε κάθε θεραπεία ή αγγίξτε ένα πέταλο.' : 'Αγγίξτε ένα πέταλο για κάθε θεραπεία.'; items[0].parentNode.setAttribute('aria-live', pin ? 'off' : 'polite'); }
+}
+function seek(y, dt) {
+  var q = clamp((y - hero.a) / hero.len, 0, 1) * UN, d; if (sq == null) sq = q; if (clock < hero.end) return run;
+  d = q - sq; sq = Math.abs(d) < .004 ? q : sq + clamp(d * (1 - Math.pow(.02, dt / 260)), -dt / 130, dt / 130);
+  var a = Math.min(6, Math.floor(sq - GO)); if (a !== act) show(a); return sq !== q;
+}
+function show(i) { if (i === act) return; act = i; if (pin && i >= 0) kid.classList.remove('wave'); lis.forEach(function (e, j) { e.classList.toggle('got', j <= i); }); items.forEach(function (e, j) { e.classList.toggle('on', j === i + 1); if (j) lis[j - 1].classList.toggle('sel', j === i + 1); }); pl = i < 0 ? 0 : 1; if (i < 0) kid.removeAttribute('data-on'); else kid.setAttribute('data-on', i); says.forEach(function (e, j) { e.classList.toggle('on', j === i + 1); }); wake(); }
 function live(dt) {
   if (!kid) return false; var k = red ? 1 : 1 - Math.pow(.02, dt / 260), mv = false, j, to; for (j = 0; j < 7; j++) { to = j === act ? 1 : 0; H7[j] += (to - H7[j]) * k; if (Math.abs(to - H7[j]) < .01) H7[j] = to; else mv = true; }
   to = act < 0 ? 0 : 1; F7 += (to - F7) * k; if (Math.abs(to - F7) < .01) F7 = to; else mv = true; if (pl) { pl += dt; if (red || pl > 900) pl = 0; else mv = true; } return mv;
 }
 function pluck(p, n) { var A = (mob ? 5 : 9) * Math.exp(-pl / 260) * Math.sin(pl * .045), L = p.S[n], i, a, b, dx, dy, l, u; for (i = 0; i <= n; i++) { a = Math.max(0, i - 1); b = Math.min(n, i + 1); dx = p.X[b] - p.X[a]; dy = p.Y[b] - p.Y[a]; l = Math.hypot(dx, dy) || 1; u = A * Math.sin(PI * p.S[i] / L); PX[i] = p.X[i] - dy / l * u; PY[i] = p.Y[i] + dx / l * u; } PX.length = PY.length = n + 1; }
 function drawHero(dt, y) {
-  var mv = live(dt);
+  var mv = live(dt), g = pin ? gh : gf; if (pin) { mv = seek(y, dt) || mv; gh.setTransform(hr, 0, 0, hr, 0, 0); gh.clearRect(0, 0, W, ch.height); gh.translate(0, -hero.oy); }
   var H = hero; if (red) clock = H.end; else if (run) clock = Math.min(H.end, clock + dt * (y > VH * .15 ? 2.6 : 1));
   gb.save(); gb.lineCap = gb.lineJoin = 'round'; gb.strokeStyle = '#d3d5d2'; gb.lineWidth = Math.max(2, w0 * .5); H.segs.forEach(function (p) { if (p.track && clock < p.t0 + p.d) gb.stroke(trace(p.X, p.Y, 0, p.n())); }); gb.restore();
   H.segs.forEach(function (p) {
     var e = clamp((clock - p.t0) / p.d, 0, 1), n = p.n(), s, i; if (p.ease) e = ss(e); s = e * p.S[n]; for (i = 0; i < n && p.S[i] < s; i++); if (i > 1) {
       var X = p.X, Y = p.Y, ww = p.w || w0, cc = p.col; if (p.id != null && kid) { var hh = H7[p.id]; ww *= 1 + .5 * hh; cc = mix(cc, [214, 215, 212], Math.round(F7 * (1 - hh) * 9) / 9 * (mob ? 0 : .82)); if (pl && p.id === act && i === n) { pluck(p, n); X = PX; Y = PY; } }
-      rope(gf, X, Y, 0, i, ww, cc, { s0: 0, sh: 1, cap: 'round' });
+      if (pin) {
+        var f = clamp((sq - p.id - .06) / (GO - .06), 0, 1), L = f * p.S[n], m = 0; while (m < n && p.S[m] < L) m++;
+        rope(g, X, Y, 0, i, 2, mix(cc, [244, 244, 242], .3), { s0: 0, sh: 1, cap: 'round' });
+        if (f > 0 && m > 1) { rope(g, X, Y, 0, m, 3.7 + 2.1 * H7[p.id], cc, { s0: 0, sh: 1, cap: 'round' }); if (f < 1) { g.beginPath(); g.arc(X[m], Y[m], 6.5, 0, TAU); g.fillStyle = css(cc); g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); } }
+      } else rope(g, X, Y, 0, i, ww, cc, { s0: 0, sh: 1, cap: 'round' });
     }
     p.on.forEach(function (o) { var g = e > 0 && s >= o[0]; if (o[1].v2g !== g) { o[1].v2g = g; o[1].classList.toggle('in', g); } });
   });
-  if (kid && !kid.v2w && clock >= H.end) { kid.v2w = 1; if (!red) { kid.classList.add('wave'); setTimeout(function () { kid.classList.remove('wave'); if (mob && act < 0 && !touched) show(0); }, 2300); } }
+  if (kid && !kid.v2w && clock >= H.end) { kid.v2w = 1; if (!red) { kid.classList.add('wave'); setTimeout(function () { kid.classList.remove('wave'); if (mob && !pin && act < 0 && !touched) show(0); }, 2300); } }
   return mv || (run && clock < H.end);
 }
 
@@ -175,7 +200,7 @@ function build() {
   paths = []; braids = []; marks = []; gut = R('.v2-wh').x; var d = parseFloat(getComputedStyle(document.body).getPropertyValue('--d')) || 9, k;
   var ml = mob ? 9 : Math.max(20, gut * .46), mr = W - ml, q0 = R($('.v2-q', elLi[0])).cy;
   /* α. από τις γραμμές ως τον χώρο */
-  var yh = R('.v2-hero').b, p = mob ? new Pen(ml, yh, yh).l(ml, q0) : new Pen(R('.v2-lf img').x - 30, q0, q0), qy = elLi.map(function (e) { return R($('.v2-q', e)).cy; }), lf = R('.v2-lf img'), nums = elSt.map(function (e) { return R($('.v2-num', e)); }), rm = R('.v2-rm'), ih = R('.v2-idx h2');
+  var yh = pin ? R(after).b : R('.v2-hero').b, p = mob ? new Pen(ml, yh, yh).l(ml, q0) : new Pen(R('.v2-lf img').x - 30, q0, q0), qy = elLi.map(function (e) { return R($('.v2-q', e)).cy; }), lf = R('.v2-lf img'), nums = elSt.map(function (e) { return R($('.v2-num', e)); }), rm = R('.v2-rm'), ih = R('.v2-idx h2');
   var ly = lf.y, lc = lf.x - 30, rail = mob ? ml : lc;
   qy.forEach(function (y, j) { if (j) p.l(rail, y); marks.push(['qa' + j, [p.t() - 6, p.t() + 80]]); });
   p.l(rail, lf.b + (mob ? 60 : 0));
@@ -315,7 +340,7 @@ function drawPeak(pr) {
 
 /* ---------- βρόχος ---------- */
 function measure() {
-  W = M.clientWidth; VH = innerHeight; mob = W < 900; w0 = mob ? 4 : Math.max(3.8, W * .003); MT = M.getBoundingClientRect().top + scrollY; HH = M.offsetHeight; CH = Math.min(HH, Math.round(VH * 1.8)); dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(9e6 / (W * CH)));
+  setPin(); W = M.clientWidth; VH = innerHeight; mob = W < 900; w0 = mob ? 4 : Math.max(3.8, W * .003); MT = M.getBoundingClientRect().top + scrollY; HH = M.offsetHeight; CH = Math.min(HH, Math.round(VH * 1.8)); dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(9e6 / (W * CH)));
   [cb, cf].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(CH * dpr); c.style.width = W + 'px'; c.style.height = CH + 'px'; });
   buildHero(); build(); top = -1; vals = {};
   elV.forEach(function (e) { e.v2y = R(e).y; }); var r = R(room); room.v2y = r.y; room.v2h = r.h; elRows.forEach(function (e) { e.v2y = R($('.v2-ph', e)).y; }); frame.on = null; if (!mob) { var ol = R('.v2-idx ol'); idx.o = { y: ol.y, h: ol.h - 36, p: $('.v2-ph').offsetHeight, hd: document.querySelector('header').offsetHeight }; } ready = true; wake();
@@ -340,11 +365,11 @@ if (!red) pk.classList.add('live');
 elRows.forEach(function (e, i) { var on = function () { hoverRow = i; wake(); }, off = function () { if (hoverRow === i) hoverRow = -1; wake(); }; e.addEventListener('mouseenter', on); e.addEventListener('mouseleave', off); e.addEventListener('focusin', on); e.addEventListener('focusout', off); });
 if (kid) {
   /* κινητό: κάρτα κάτω από τα πέταλα. Το άγγιγμα δείχνει τη θεραπεία, η κάρτα ανοίγει τη σελίδα της */
-  var card = document.createElement('div'), go = function (i) { touched = true; show(i); var o = $('span', items[i + 1]).getBoundingClientRect().bottom + 74 - innerHeight; if (o > 0) scrollBy({ top: o, behavior: red ? 'auto' : 'smooth' }); }; card.className = 'v2-pc'; card.setAttribute('aria-live', 'polite');
-  card.innerHTML = '<p class="on"><b>' + says[0].textContent + '</b><span>Αγγίξτε ένα πέταλο για κάθε θεραπεία.</span></p>' + lis.map(function (e, i) { var l = $('a', e); return '<a href="' + l.getAttribute('href') + '" style="--c:' + css(SEVEN[i]) + '"><b>' + $('span', l).textContent.replace(/\s+/g, ' ') + '</b><span>' + says[i + 1].textContent + '</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>'; }).join('');
-  $('.v2-kb').appendChild(card); items = $$('.v2-pc>*');
+  var card = document.createElement('div'), go = function (i) { touched = true; if (pin) { var t = hero.a + (i + .8) / UN * hero.len + MT, in0 = scrollY - MT <= hero.a + hero.len + 2; if (in0) sq = i + .8; show(i); scrollTo({ top: Math.round(t), behavior: in0 ? 'instant' : 'smooth' }); wake(); return; } show(i); var o = $('span', items[i + 1]).getBoundingClientRect().bottom + 74 - innerHeight; if (o > 0) scrollBy({ top: o, behavior: red ? 'auto' : 'smooth' }); }; card.className = 'v2-pc'; card.setAttribute('aria-live', 'polite');
+  card.innerHTML = '<p class="on"><b>' + says[0].textContent + '</b><span>Αγγίξτε ένα πέταλο για κάθε θεραπεία.</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></p>' + lis.map(function (e, i) { var l = $('a', e); return '<a href="' + l.getAttribute('href') + '" style="--c:' + css(SEVEN[i]) + '"><b>' + $('span', l).textContent.replace(/\s+/g, ' ') + '</b><span>' + says[i + 1].textContent + '</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>'; }).join('');
+  $('.v2-kb').appendChild(card); items = $$('.v2-pc>*'); setPin();
   lis.forEach(function (e, i) {
-    e.addEventListener('pointerenter', function (v) { if (v.pointerType !== 'touch' && !mob) show(i); }); e.addEventListener('focusin', function () { if ($(':focus-visible', e)) show(i); }); e.addEventListener('focusout', function () { if (!mob) show(-1); });
+    e.addEventListener('pointerenter', function (v) { if (v.pointerType !== 'touch' && !mob) show(i); }); e.addEventListener('focusin', function () { if ($(':focus-visible', e)) { if (pin) go(i); else show(i); } }); e.addEventListener('focusout', function () { if (!mob) show(-1); });
     e.addEventListener('click', function (v) { if (mob && v.detail) { v.preventDefault(); if (act === i) { kid.removeAttribute('data-on'); kid.getBoundingClientRect(); kid.setAttribute('data-on', i); pl = 1; wake(); } go(i); } });
   });
   $('.v2-kb ul').addEventListener('pointerleave', function () { if (!mob) show(-1); }); kid.addEventListener('click', function () { if (mob) go((act + 1) % 7); else show(act >= 6 ? -1 : act + 1); });
