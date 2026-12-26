@@ -86,7 +86,7 @@ Pen.prototype = {
 
 /* ---------- κατάσταση ---------- */
 var W, VH, MT, HH, dpr, CH, top = -1, mob, w0, gut, paths = [], braids = [], hero, peak = {}, marks = [], rowsY = [], headS = 0, raf = 0, last = 0, ready = false;
-var elRows = $$('.v2-row'), elSt = $$('.v2-st'), elV = $$('.v2-mt li'), elCe = $$('.v2-ce'), elWay = $$('.v2-way li'), elPe = $$('.v2-pe'), room = $('.v2-room'), idx = $('.v2-idx'), stage = $('.v2-stage'), pk = $('.v2-peak'), pt = $('.v2-pt'), gs = $('.v2-stage canvas').getContext('2d'), vals = {}, ids = 0, hoverRow = -1, elLi = $$('.v2-th li'), clock = 0, run = false;
+var elRows = $$('.v2-row'), elSt = $$('.v2-st'), elV = $$('.v2-mt li'), elCe = $$('.v2-ce'), elWay = $$('.v2-way li'), elPe = $$('.v2-pe'), room = $('.v2-room'), idx = $('.v2-idx'), stage = $('.v2-stage'), pk = $('.v2-peak'), pt = $('.v2-pt'), gs = $('.v2-stage canvas').getContext('2d'), vals = {}, ids = 0, hoverRow = -1, elLi = $$('.v2-th li'), elTk = $$('.v2-tk li'), elJn = $('.v2-jn'), twist, clock = 0, run = false;
 function R(e) { if (typeof e === 'string') e = $(e); var r = e.getBoundingClientRect(), m = M.getBoundingClientRect(); return { x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height, r: r.right - m.left, b: r.bottom - m.top, cx: (r.left + r.right) / 2 - m.left, cy: (r.top + r.bottom) / 2 - m.top }; }
 function set(el, k, v) { v = Math.round(v * 500) / 500; var kk = (el.v2id || (el.v2id = ++ids)) + k; if (vals[kk] !== v) { vals[kk] = v; el.style.setProperty(k, v); } }
 
@@ -214,7 +214,14 @@ function build() {
   var yh = pin && mob ? R(after).b : R('.v2-hero').b, p = mob ? new Pen(ml, yh, yh).l(ml, q0) : new Pen(R('.v2-lf img').x - 30, q0, q0), qy = elLi.map(function (e) { return R($('.v2-nd', e)).cy; }), lf = R('.v2-lf img'), nums = elSt.map(function (e) { return R($('.v2-num', e)); }), rm = R('.v2-rm'), ih = R('.v2-idx h2');
   var ly = lf.y, lc = lf.x - 30, rail = mob ? ml : lc;
   qy.forEach(function (y, j) { if (j) p.l(rail, y); marks.push(['qa' + j, [p.t() - 6, p.t() + 80]]); });
-  p.l(rail, lf.b + (mob ? 60 : 0));
+  /* τρία θέματα, τρία νήματα: το πράσινο έρχεται από τις σκέψεις, τα άλλα δύο ξεκινούν από το θέμα τους. Πλέκονται και συνεχίζουν ως ένα */
+  var pt3 = mob ? 7 : w0 * 1.95, jn = R(elJn), sd = mob ? 1 : -1, C3 = [GREEN, SEVEN[2], SEVEN[3]], jy = jn.y - (mob ? 14 : 6), je = jn.b + (mob ? 14 : 6), S3;
+  p.l(rail, jy); S3 = elTk.map(function (e, j) {
+    var y = R($('div', e)).b, c = R($('i', e)).cx, x = rail + sd * pt3 * j, r = mob ? 10 : 18, q = new Pen(c, y, y); marks.push(['tk' + j, [y - 30, y + 26]]);
+    q.l(x + sd * r, y, { t: y + Math.abs(c - x) * (mob ? .4 : .26) }); q.arc(x + sd * r, y + r, r, -PI / 2, sd > 0 ? -PI : 0); if (j) q.l(x, jy); paths.push(q.done({ w: w0, col: C3[j] })); return q;
+  });
+  paths.push(p.done({ w: w0, col: GREEN })); twist = twistBuild(rail + sd * pt3, jy, mob ? 33 : rail, je, sd * pt3, mob ? 14 : Math.max(17, w0 * 4.6), mob ? 1.18 : 1.3, Math.max(p.t(), S3[2].t()), C3); marks.push(['jn0', [lerp(twist.T[0], twist.t1, .15), lerp(twist.T[0], twist.t1, .6)]]);
+  p = new Pen(mob ? 33 : rail, je, twist.t1); if (mob) p.h(ml, je + 58, PI / 2, { a0: PI / 2, k0: .5, k1: .5 });
   nums.forEach(function (n, j) {
     var r = n.w / 2;
     if (mob) { p.l(p.x(), Math.max(p.y() + 5, n.y - 40)); p.loop(n.cx, n.cy, r, PI, -1, 'st' + j, { span: VH * .16 }); p.h(ml, n.b + 26, PI / 2, { k0: .4, k1: .5 }); }
@@ -262,6 +269,20 @@ function build() {
   });
   if (mob) f.h(ml + 4, st[3].cy + 34, PI * .5); else { var lx2 = f.x(); f.h(lerp(lx2, W - gut, .75), st[3].cy - 6, .25, { k0: .3, k1: .3 }).h(W - gut - 6, st[3].cy + 26, PI * .62, { k0: .5, k1: .5 }); }
   paths.push(f.done({ w: w0, col: GREEN, end: 1 })); for (k in f.marks) marks.push([k, f.marks[k]]);
+}
+function twistBuild(x0, y0, x1, y1, off, am, turns, t0, col) {
+  var n = Math.round((y1 - y0) / 2.5), B = { n: n, T: [], S: [], L: [], ch: [], y0: y0, y1: y1, t1: Math.max(y1, t0 + (y1 - y0) * .7), col: col }, i, s;
+  for (i = 0; i <= n; i++) { B.T[i] = lerp(t0, B.t1, i / n); B.S[i] = i * 2.5; }
+  for (s = 0; s < 3; s++) {
+    var X = [], Y = [], Z = []; for (i = 0; i <= n; i++) { var u = i / n, a = ss(u / .24), z = ss((1 - u) / .26), ph = TAU * (turns * u + s / 3) + (off > 0 ? 3.5 : .4); X[i] = lerp(x0, x1, ss(u / .5)) + lerp((s - 1) * off, am * Math.sin(ph), a) * z; Y[i] = y0 + (y1 - y0) * u; Z[i] = Math.sin(2 * ph) * a * z; }
+    B.L.push({ X: X, Y: Y }); for (i = 0; i < n; i += 4) B.ch.push([s, i, Math.min(n, i + 4), Z[Math.min(n, i + 2)], (i + 2) / n]);
+  }
+  B.ch.sort(function (a, b) { return a[3] - b[3]; }); return B;
+}
+function drawTwist(B, y0, y1, hd) {
+  if (B.y1 < y0 || B.y0 > y1 || B.T[0] > hd) return; var e = B.n, i; while (e > 0 && B.T[e] > hd) e--; if (e < 2) return;
+  B.ch.forEach(function (c) { var b = Math.min(c[2] + 1, e), a = Math.max(0, c[1] - 1), L = B.L[c[0]]; if (b <= c[1]) return; rope(gb, L.X, L.Y, a, b, w0, mix(B.col[c[0]], GREEN, ss((c[4] - .62) / .3)), { cut: c[4] > .1 && c[4] < .86 ? (mob ? 1.6 : 2.4) : 0, in0: 1, s0: B.S[a], cap: b === e && e < B.n ? 'round' : 'butt' }); });
+  B.L.forEach(function (L, s) { under(gb, trace(L.X, L.Y, 0, s === 1 ? e : Math.min(e, Math.round(B.n * .86))), w0, 1); });
 }
 function braidBuild(c, zones, cross) {
   var n = c.X.length, i, s, q, B = { n: n, T: c.T, lanes: [], w: c.A.w, zones: zones, cross: cross, C: c, ch: [] }, TX = [], TY = [];
@@ -363,9 +384,9 @@ function frame(t) {
   if (Math.abs(hd - headS) > VH * 1.6) headS = hd; headS += (hd - headS) * near; if (Math.abs(hd - headS) < .4) headS = hd;
   var want = clamp(Math.round(y - (CH - VH) / 2), 0, HH - CH); if (top < 0 || Math.abs(want - top) > VH * .2 || ((want === 0 || want === HH - CH) && want !== top)) { top = want; cb.style.transform = cf.style.transform = 'translate3d(0,' + top + 'px,0)'; }
   [gb, gf].forEach(function (g) { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, CH); g.translate(0, -top); });
-  var y0 = top - 30, y1 = top + CH + 30, vis = hero.bottom > y0; paths.forEach(function (p) { drawPath(p, y0, y1, headS); }); braids.forEach(function (b) { drawBraid(b, y0, y1, headS); });
+  var y0 = top - 30, y1 = top + CH + 30, vis = hero.bottom > y0; paths.forEach(function (p) { drawPath(p, y0, y1, headS); }); braids.forEach(function (b) { drawBraid(b, y0, y1, headS); }); drawTwist(twist, y0, y1, headS);
   var opening = vis && drawHero(dt, y); if (!red && !mob) set(M, '--hp', clamp(y / VH, 0, 1));
-  marks.forEach(function (m) { var f = clamp((headS - m[1][0]) / Math.max(1, m[1][1] - m[1][0]), 0, 1), j = +m[0].slice(2), k = m[0].slice(0, 2); if (k === 'st') set(elSt[j], '--f', ss(f)); else if (k === 'qa') { set(elLi[j], '--an', red ? 1 : ss(f)); } else set(k === 'bd' ? elRows[j] : elCe[j], '--b', q5(f)); });
+  marks.forEach(function (m) { var f = clamp((headS - m[1][0]) / Math.max(1, m[1][1] - m[1][0]), 0, 1), j = +m[0].slice(2), k = m[0].slice(0, 2); if (k === 'st') set(elSt[j], '--f', ss(f)); else if (k === 'qa') { set(elLi[j], '--an', red ? 1 : ss(f)); } else set(k === 'bd' ? elRows[j] : k === 'tk' ? elTk[j] : k === 'jn' ? elJn : elCe[j], '--b', q5(f)); });
   elLi.forEach(function (e) { set(e, '--q', red ? 1 : clamp((y + VH * (mob ? .9 : .94) - e.v2y) / (VH * .2), 0, 1)); });
   elV.forEach(function (e) { set(e, '--on', red ? 1 : ss((y + VH * .78 - e.v2y) / (VH * .16))); }); set(room, '--rp', red ? .5 : clamp((y + VH - room.v2y) / (VH + room.v2h), 0, 1));
   if (mob) elRows.forEach(function (e) { set(e, '--r', red ? 1 : q5((y + VH * .95 - e.v2y) / (VH * .3))); });
