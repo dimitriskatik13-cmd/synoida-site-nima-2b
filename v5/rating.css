@@ -1,0 +1,164 @@
+/* Αξιολόγηση (έκδοση «Το νήμα»): φωτεινή, με δικό της χαρακτήρα. Τίποτα από την αρχική (νήμα, σχέδια, παιδάκι). */
+main.ax{--g:#8DC63F;--gt:#4F7A1F;--ink:#26282A;--tx:#4A4C4E;--soft:#F5F8EF;color:var(--tx)}
+main.ax .ax-g{color:var(--g)}
+main.ax h2{font-size:clamp(30px,3.5vw,48px);line-height:1.16;color:var(--ink);margin:0}
+main.ax h2 .ax-g{font-weight:700}
+main.ax .ax-head{max-width:760px;margin-bottom:48px}
+main.ax .ax-head p{margin:16px 0 0;font-size:17px}
+main.ax .ax-head2{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 72px;align-items:start}
+main.ax .ax-head2 p{margin:0;font-size:16px;max-width:none}
+main.ax .ax-head2 p+p{margin-top:12px}
+
+/* Αρχή */
+.ax-hero{position:relative;padding-bottom:56px}
+.ax-hero-photo{position:absolute;inset:0 0 104px;overflow:hidden;background:#dfe3ea}
+.ax-hero-photo .hero-plane{position:absolute;inset:0}
+.ax-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 66%}
+.ax-hero .assessment-wrap{position:relative;padding-top:216px}
+main.ax .ax-hero-card{width:min(560px,100%);background:#fff;border-radius:6px 72px 6px 6px;padding:40px 56px 40px 44px;box-shadow:0 34px 60px -40px rgba(38,40,42,.55)}
+.ax-hero-card nav{display:flex;gap:10px;font-size:14px;color:#58595B;margin-bottom:18px}
+.ax-hero-card nav a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(88,89,91,.35)}
+.ax-hero-card nav [aria-current]{font-weight:600;color:var(--ink)}
+main.ax .ax-hero-card h1{font-size:clamp(38px,4.6vw,62px);line-height:1.05;letter-spacing:-.04em;font-weight:700;color:var(--ink);margin:0 0 18px}
+.ax-hero-card h1 .ax-g{display:block}
+main.ax .ax-hero-card p{font-size:18px;line-height:1.65;margin:0 0 22px;text-wrap:balance}
+main.ax .ax-down,main.ax .ax-link,main.ax .tool-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:15px;font-weight:650;color:var(--gt);border:0;border-bottom:1.5px solid rgba(79,122,31,.35);transition:border-color .2s}
+main.ax :is(.ax-down,.ax-link,.tool-link)>span{font-size:17px;transition:transform .25s var(--ease)}
+main.ax :is(.ax-down,.ax-link,.tool-link):hover{border-bottom-color:var(--gt)}
+main.ax :is(.ax-down,.ax-link):hover>span{transform:translateY(3px)}
+main.ax .tool-link:hover>span{transform:translateX(3px)}
+
+/* Εισαγωγή */
+main.ax .assessment-intro{padding-block:56px 104px}
+main.ax .assessment-intro .assessment-split{align-items:center}
+main.ax .assessment-intro-copy h2{margin-bottom:24px}
+main.ax .assessment-intro-copy h2 .ax-g{display:block}
+main.ax .assessment-parent-note{border:0;background:var(--soft);border-radius:4px 32px 4px 4px;padding:22px 28px 22px 24px;color:#303234}
+
+/* Τα τέσσερα βήματα */
+main.ax .ax-process{background:var(--soft);padding-block:104px 120px;scroll-margin-top:calc(var(--hdr,72px) - 20px)}
+.ax-steps{list-style:none;margin:0;padding:0}
+.ax-step+.ax-step{margin-top:24px}
+.ax-card{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--bg);border-radius:8px 72px 8px 8px;overflow:hidden;color:var(--ink)}
+.ax-s1{--bg:#E3F1CB}.ax-s2{--bg:#D3EEFA}.ax-s3{--bg:#FDE6C6}.ax-s4{--bg:#8DC63F}
+.ax-txt{padding:44px 56px 44px 52px;display:flex;flex-direction:column;align-items:flex-start}
+.ax-top{display:flex;align-items:center;gap:22px;margin-bottom:auto;padding-bottom:30px}
+.ax-num{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;font-size:clamp(92px,9.4vw,132px);line-height:.86;letter-spacing:-.06em;color:var(--ink)}
+.ax-who{display:inline-block;background:#fff;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:650;line-height:1.3;color:var(--ink)}
+main.ax .ax-card h3{font-size:clamp(23px,2.3vw,31px);line-height:1.22;letter-spacing:-.025em;margin:0 0 14px;color:var(--ink);text-wrap:balance}
+main.ax .ax-card p{font-size:16.5px;line-height:1.7;margin:0;color:#303234;max-width:52ch}
+main.ax .ax-link{margin-top:14px;color:var(--ink);border-bottom-color:rgba(38,40,42,.35)}
+main.ax .ax-link:hover{border-bottom-color:var(--ink)}
+.ax-pic{position:relative;min-height:320px}
+.ax-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ax-steps.on .ax-step{position:sticky}
+.ax-steps.on .ax-step+.ax-step{margin-top:clamp(70px,17vh,170px)}
+.ax-steps.on .ax-card{min-height:var(--h,auto);transform:scale(calc(1 - var(--c,0)*.045));transform-origin:50% 0;box-shadow:0 -18px 40px -34px rgba(38,40,42,.5)}
+.ax-steps.on .ax-card::after{content:"";position:absolute;inset:0;background:#26282A;opacity:calc(var(--c,0)*.07);pointer-events:none}
+
+/* Εργαλεία */
+main.ax .assessment-toolkit{background:#fff;padding-block:112px}
+main.ax .assessment-toolkit .ax-head h2 .ax-g{display:block}
+main.ax .assessment-toolkit-hint{color:var(--gt)}
+main.ax .assessment-toolkit-cards{gap:12px}
+main.ax .assessment-toolkit-cards details{background:color-mix(in srgb,var(--tool-color) 9%,#fff);border:0;border-radius:6px 40px 6px 6px;box-shadow:none;transition:background-color .3s}
+main.ax .assessment-toolkit-cards details[open]{background:color-mix(in srgb,var(--tool-color) 13%,#fff);box-shadow:none}
+main.ax .assessment-toolkit-cards .tool-card-multi,main.ax .assessment-toolkit-cards .tool-card-multi[open]{background:#F2F3F1}
+main.ax .assessment-toolkit-cards summary{grid-template-columns:52px minmax(0,1fr) 44px;gap:20px;padding:22px 30px 22px 26px}
+main.ax .assessment-toolkit-cards summary:hover .tool-title{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+main.ax .assessment-toolkit-cards summary::after{width:40px;height:40px;display:grid;place-items:center;background:#fff;border-radius:50%;font-size:29px;font-weight:400;line-height:1;margin:0;color:var(--ink)}
+main.ax .assessment-toolkit-cards details[open] summary::after{color:var(--ink)}
+main.ax .tool-badge{width:52px;height:52px;border:0;background:var(--tool-color);color:var(--tool-ink)}
+main.ax .tool-badge svg{width:24px;height:24px}
+main.ax .tool-badge-multi,main.ax details[open] .tool-badge-multi{background:#fff!important}
+main.ax .tool-title{font-size:21px}
+main.ax .tool-preview{font-size:14.5px;color:#4A4C4E}
+main.ax .tool-body{padding:4px 30px 30px 98px}
+.ax-tools{list-style:none;margin:0;padding:0}
+.ax-tools li{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:6px 40px;padding:20px 0;border-top:1px solid rgba(38,40,42,.13)}
+.ax-tn{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.ax-tn b{font-size:17px;line-height:1.35;font-weight:700;color:var(--ink)}
+.ax-age{background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;line-height:1.4;font-weight:600;color:#303234}
+main.ax .assessment-faq .ax-tools p{padding:0;margin:0;font-size:15.5px;line-height:1.7;color:#303234;max-width:62ch}
+main.ax .assessment-faq .tool-note{background:#fff;border:0;border-radius:4px 24px 4px 4px;padding:16px 22px;margin:8px 0 0;font-size:15px}
+main.ax .tool-link{margin-top:18px;padding:0;color:var(--ink);border-bottom-color:rgba(38,40,42,.35)}
+main.ax .tool-link:hover{border-bottom-color:var(--ink)}
+
+/* Τι να έχετε μαζί σας */
+main.ax .ax-prepare{background:var(--soft)}
+main.ax .ax-prepare .ax-g{display:block}
+main.ax .ax-prepare .ax-head2{align-items:end;margin-bottom:40px}
+.ax-bring{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ax-bring li{background:#fff;border-radius:6px 48px 6px 6px;padding:30px 32px 32px;font-size:16.5px;line-height:1.6;color:#3A3C3E}
+.ax-bring strong{display:block;font-size:18px;line-height:1.4;color:var(--ink);margin-bottom:4px}
+.ax-bring .bring-check{--lit:clamp(0,calc((var(--p,1)*1.2 - var(--at,0))*6),1);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;margin-bottom:22px;color:var(--ink);background:color-mix(in srgb,var(--g) calc(18% + var(--lit)*82%),#fff)}
+.ax-bring .bring-check svg{width:27px;height:27px}
+
+/* Ερωτήσεις, κλείσιμο */
+main.ax .assessment-questions h2{margin-bottom:18px}
+main.ax .assessment-faq:not(.assessment-toolkit-cards) summary{font-size:18px;color:var(--ink);transition:color .2s}
+main.ax .assessment-faq:not(.assessment-toolkit-cards) summary:hover{color:var(--gt)}
+main.ax .assessment-faq:not(.assessment-toolkit-cards) p{font-size:16px;line-height:1.75;color:#4A4C4E}
+main.ax .assessment-close{background:#E3F1CB;padding-block:96px 88px}
+main.ax .assessment-close h2{margin-bottom:18px;font-size:clamp(32px,4.2vw,56px)}
+main.ax .assessment-close h2 .ax-g{color:var(--gt)}
+main.ax .assessment-close p{font-size:17px;color:#303234}
+
+@media(max-width:1000px){
+  main.ax .ax-head2{grid-template-columns:1fr;gap:18px}
+  .ax-bring{grid-template-columns:1fr;gap:12px}
+  .ax-bring li{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:20px;align-items:center;padding:22px 32px 22px 22px}
+  .ax-bring .bring-check{margin:0}
+  .ax-txt{padding:34px 34px 34px 32px}
+  .ax-tools li{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:6px 24px}
+}
+@media(max-width:760px){
+  main.ax .ax-head{margin-bottom:32px}
+  main.ax .ax-head p,main.ax .ax-head2 p{font-size:16px}
+  .ax-hero{padding-bottom:20px}
+  .ax-hero-photo{bottom:auto;height:min(46svh,360px)}
+  .ax-hero-photo img{object-position:90% 72%}
+  .ax-hero .assessment-wrap{padding-top:calc(min(46svh,360px) - 56px)}
+  main.ax .ax-hero-card{border-radius:6px 48px 6px 6px;padding:26px 28px 8px 24px;margin-inline:-20px;width:auto;box-shadow:none}
+  .ax-hero-card nav{margin-bottom:12px}
+  main.ax .ax-hero-card h1{font-size:clamp(36px,11vw,46px);margin-bottom:14px}
+  main.ax .ax-hero-card p{font-size:16.5px;margin-bottom:12px}
+  main.ax .assessment-intro{padding-block:44px 72px}
+  main.ax .assessment-parent-note{padding:20px 22px}
+  main.ax .ax-process{padding-block:72px 84px}
+  .ax-process .assessment-wrap{padding-inline:12px}
+  .ax-process .ax-head{padding-inline:8px}
+  .ax-card{grid-template-columns:1fr;grid-template-rows:auto 1fr;border-radius:8px 48px 8px 8px}
+  .ax-pic{order:-1;min-height:0;height:clamp(110px,21svh,190px)}
+  .ax-txt{padding:20px 22px 26px}
+  .ax-top{gap:16px;margin-bottom:0;padding-bottom:18px}
+  .ax-num{font-size:68px}
+  .ax-who{font-size:14px;padding:8px 15px}
+  main.ax .ax-card h3{font-size:23px;margin-bottom:10px}
+  main.ax .ax-card p{font-size:15.5px;line-height:1.62}
+  .ax-steps.on .ax-step+.ax-step{margin-top:90px}
+  main.ax .assessment-toolkit{padding-block:76px}
+  main.ax .assessment-toolkit-cards details{border-radius:6px 32px 6px 6px}
+  main.ax .assessment-toolkit-cards summary{grid-template-columns:44px minmax(0,1fr) 36px;gap:14px;padding:18px 16px}
+  main.ax .assessment-toolkit-cards summary::after{width:36px;height:36px;font-size:27px}
+  main.ax .tool-badge{width:44px;height:44px}
+  main.ax .tool-badge svg{width:21px;height:21px}
+  main.ax .tool-title{font-size:18px}
+  main.ax .tool-preview{font-size:14px}
+  main.ax .tool-body{padding:0 18px 22px}
+  .ax-tools li{grid-template-columns:1fr;gap:8px;padding:18px 0}
+  .ax-tn{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  main.ax .assessment-faq .ax-tools p{font-size:15px}
+  .ax-bring li{padding:18px 26px 18px 18px;font-size:15.5px;grid-template-columns:50px minmax(0,1fr);column-gap:16px}
+  .ax-bring .bring-check{width:50px;height:50px}
+  .ax-bring .bring-check svg{width:24px;height:24px}
+  .ax-bring strong{font-size:16.5px}
+  main.ax .assessment-faq:not(.assessment-toolkit-cards) summary{font-size:17px}
+  main.ax .assessment-faq:not(.assessment-toolkit-cards) p{font-size:15.5px}
+  main.ax .assessment-close{padding-block:72px 64px}
+}
+@media(max-width:760px) and (max-height:640px){.ax-pic{height:84px}.ax-num{font-size:54px}}
+@media(max-width:359px){main.ax .assessment-toolkit-cards summary{grid-template-columns:38px minmax(0,1fr) 32px;gap:10px;padding:16px 12px}main.ax .tool-badge{width:38px;height:38px}main.ax .assessment-toolkit-cards summary::after{width:32px;height:32px}main.ax .tool-title{font-size:15.5px;letter-spacing:-.02em}}
+@media(min-width:1001px){main.ax .assessment-toolkit .ax-head2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px}main.ax .assessment-toolkit .ax-head h2{font-size:clamp(30px,3.3vw,46px)}}
+main.ax .assessment-toolkit-cards details[style*="ED1C24"]{background:color-mix(in srgb,var(--tool-color) 7%,#fff)}
+main.ax .assessment-faq summary{text-wrap:balance}
