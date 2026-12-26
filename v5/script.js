@@ -227,6 +227,8 @@ function build() {
     if (mob) { p.l(p.x(), Math.max(p.y() + 5, n.y - 40)); p.loop(n.cx, n.cy, r, PI, -1, 'st' + j, { span: VH * .16 }); p.h(ml, n.b + 26, PI / 2, { k0: .4, k1: .5 }); }
     else { p.l(lc, Math.max(p.y() + 5, n.cy - r - 34)); p.loop(n.cx, n.cy, r, PI, -1, 'st' + j, { span: VH * .13 }); p.h(lc, n.b + 30, PI / 2, { k0: .4, k1: .5 }); }
   });
+  /* το σχέδιο μέσα στη θηλιά αρχίζει πριν κλείσει ο κύκλος */
+  nums.forEach(function (n, j) { var m = p.marks['st' + j]; marks.push(['sc' + j, [lerp(m[0], m[1], .4), m[1] + VH * (mob ? .12 : .14)]]); });
   function span(P, i0, t1) { var n = P.n(), i, a = P.T[i0]; t1 = Math.max(a, t1); for (i = i0 + 1; i <= n; i++) P.T[i] = lerp(a, t1, (i - i0) / (n - i0)); }
   var x0 = gut + 3 * d;
   if (mob) p.l(ml, ih.y - 96).h(x0, ih.y - 24, PI / 2, { k0: .5, k1: .5, t: ih.y + 10 });
@@ -386,7 +388,7 @@ function frame(t) {
   [gb, gf].forEach(function (g) { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, CH); g.translate(0, -top); });
   var y0 = top - 30, y1 = top + CH + 30, vis = hero.bottom > y0; paths.forEach(function (p) { drawPath(p, y0, y1, headS); }); braids.forEach(function (b) { drawBraid(b, y0, y1, headS); }); drawTwist(twist, y0, y1, headS);
   var opening = vis && drawHero(dt, y); if (!red && !mob) set(M, '--hp', clamp(y / VH, 0, 1));
-  marks.forEach(function (m) { var f = clamp((headS - m[1][0]) / Math.max(1, m[1][1] - m[1][0]), 0, 1), j = +m[0].slice(2), k = m[0].slice(0, 2); if (k === 'st') set(elSt[j], '--f', ss(f)); else if (k === 'qa') { set(elLi[j], '--an', red ? 1 : ss(f)); } else set(k === 'bd' ? elRows[j] : k === 'tk' ? elTk[j] : k === 'jn' ? elJn : elCe[j], '--b', q5(f)); });
+  marks.forEach(function (m) { var f = clamp((headS - m[1][0]) / Math.max(1, m[1][1] - m[1][0]), 0, 1), j = +m[0].slice(2), k = m[0].slice(0, 2); if (k === 'st') set(elSt[j], '--f', ss(f)); else if (k === 'sc') { set(elSt[j], '--s', f); if (!red && elSt[j].v2ok !== (f >= 1)) { elSt[j].v2ok = f >= 1; elSt[j].classList.toggle('ok', f >= 1); } } else if (k === 'qa') { set(elLi[j], '--an', red ? 1 : ss(f)); } else set(k === 'bd' ? elRows[j] : k === 'tk' ? elTk[j] : k === 'jn' ? elJn : elCe[j], '--b', q5(f)); });
   elLi.forEach(function (e) { set(e, '--q', red ? 1 : clamp((y + VH * (mob ? .9 : .94) - e.v2y) / (VH * .2), 0, 1)); });
   elV.forEach(function (e) { set(e, '--on', red ? 1 : ss((y + VH * .78 - e.v2y) / (VH * .16))); }); set(room, '--rp', red ? .5 : clamp((y + VH - room.v2y) / (VH + room.v2h), 0, 1));
   if (mob) elRows.forEach(function (e) { set(e, '--r', red ? 1 : q5((y + VH * .95 - e.v2y) / (VH * .3))); });
