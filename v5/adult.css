@@ -1,0 +1,150 @@
+/* Διάγνωση ενηλίκων (έκδοση «Το νήμα»): επίσημο και ήρεμο. Λευκό, ψυχρό ανοιχτό γκρι, βαθύ πετρόλ. Το πράσινο μόνο σε κουμπιά και λεπτομέρειες. */
+main.ad{--pt:#123A4C;--bl:#0B6B8C;--pale:#EDF2F4;--ln:rgba(18,58,76,.2);--g:#8DC63F;color:#3E4A50;background:#fff}
+main.ad :is(h1,h2,h3){font-weight:700;letter-spacing:-.03em;color:var(--pt);margin:0;text-wrap:balance}
+main.ad h2{font-size:clamp(30px,3.3vw,46px);line-height:1.18}
+main.ad .ad-a{color:var(--bl)}
+main.ad p{margin:0;font-size:17px;line-height:1.75;text-wrap:pretty}
+main.ad .ad-sec{padding-block:112px;scroll-margin-top:calc(var(--hdr,72px) - 24px)}
+main.ad .ad-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 88px;align-items:start}
+main.ad .ad-copy p+p{margin-top:18px}
+main.ad .ad-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:15px;font-weight:650;color:var(--pt);border-bottom:1.5px solid var(--ln);transition:border-color .2s}
+main.ad .ad-link:hover{border-bottom-color:currentColor}
+main.ad :is(a,summary):focus-visible{outline:3px solid #00AEEF;outline-offset:5px;border-radius:4px}
+
+/* Αρχή: δύο μισά, κείμενο και γραφείο */
+main.ad .ad-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--pt);color:#fff;min-height:min(620px,calc(100vh - 124px))}
+main.ad .ad-hero-txt{display:flex;align-items:center;justify-content:flex-end}
+main.ad .ad-hero-txt>div{width:100%;max-width:600px;padding:64px 56px 64px 40px}
+main.ad .ad-hero nav{display:flex;gap:10px;font-size:14px;color:rgba(255,255,255,.8);margin-bottom:26px}
+main.ad .ad-hero nav a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+main.ad .ad-hero nav [aria-current]{font-weight:600;color:#fff}
+main.ad .ad-hero h1{font-size:clamp(36px,4vw,56px);line-height:1.1;color:#fff}
+main.ad .ad-hero h1 .ad-a{display:block;color:var(--g)}
+main.ad .ad-hero p{font-size:18.5px;line-height:1.65;margin:24px 0 26px;max-width:30em;color:rgba(255,255,255,.92)}
+main.ad .ad-hero .ad-link{color:#fff;border-bottom-color:rgba(255,255,255,.45)}
+main.ad .ad-hero-pic{position:relative;min-height:320px}
+main.ad .ad-hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 58%}
+
+/* Εισαγωγή */
+main.ad .ad-intro{padding-bottom:96px}
+main.ad .ad-say{margin-top:72px;padding-top:44px;border-top:1.5px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:32px 64px}
+main.ad .ad-say p{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;font-size:clamp(23px,2.35vw,33px);line-height:1.4;letter-spacing:-.025em;color:var(--pt);max-width:24em;text-wrap:balance}
+main.ad .ad-say .specialty-button{flex:none}
+
+/* Τι αξιολογούμε */
+main.ad .ad-scope{background:var(--pale)}
+main.ad .ad-grid{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+main.ad .ad-grid li{border-top:2px solid var(--pt);padding-top:20px}
+main.ad .ad-grid span{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;font-size:17px;color:var(--bl)}
+main.ad .ad-grid h3{font-size:21px;line-height:1.3;margin:22px 0 10px}
+main.ad .ad-grid p{font-size:15.5px;line-height:1.7}
+
+/* Τα έξι σημεία */
+main.ad .ad-signs{padding-block:112px 104px;scroll-margin-top:calc(var(--hdr,72px) - 24px)}
+main.ad .ad-list{list-style:none;margin:0;padding:0}
+main.ad .ad-list h3{font-size:clamp(20px,2vw,26px);line-height:1.3;color:var(--bl)}
+main.ad .ad-list p{color:var(--pt)}
+main.ad .ad-run:not(.on) .ad-count{display:none}
+main.ad .ad-run:not(.on){padding-top:48px}
+main.ad .ad-run:not(.on) li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 16px;border-top:1px solid var(--ln);padding:26px 0}
+main.ad .ad-run:not(.on) .ad-n{grid-row:1/3;font-family:Comfortaa,system-ui,sans-serif;font-weight:700;font-size:26px;color:var(--bl)}
+main.ad .ad-run:not(.on) li p{font-size:18px}
+main.ad .ad-run.on .ad-n{display:none}
+main.ad .ad-run.on .ad-stage{position:sticky;display:flex;align-items:center}
+main.ad .ad-run.on .ad-stage-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:28px 64px;align-items:start;padding-block:20px}
+main.ad .ad-run.on .ad-list{display:grid}
+main.ad .ad-run.on .ad-list>li{grid-area:1/1;opacity:0}
+main.ad .ad-run.on .ad-list>li:first-child{opacity:1}
+main.ad .ad-run.on .ad-list p{font-size:clamp(28px,3.25vw,46px);line-height:1.36;letter-spacing:-.025em;font-weight:500;margin-top:20px;text-wrap:wrap}
+main.ad .ad-count{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 14px;color:var(--pt)}
+main.ad .ad-count b{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;font-size:clamp(110px,12vw,176px);line-height:.8;letter-spacing:-.06em;min-width:.62em}
+main.ad .ad-count span{font-family:Comfortaa,system-ui,sans-serif;font-size:22px;font-weight:600;color:#5A6970}
+main.ad .ad-count i{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:36px;max-width:220px}
+main.ad .ad-count u{height:4px;border-radius:2px;background:linear-gradient(var(--g),var(--g)) 0/calc(var(--f,0)*100%) 100% no-repeat,rgba(18,58,76,.16)}
+main.ad .ad-note{background:var(--pale);border-radius:6px;padding:36px 44px;margin-top:24px;display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:20px 56px;align-items:center}
+main.ad .ad-note p{color:var(--pt)}
+main.ad .ad-note .ad-link{max-width:270px;text-wrap:balance;padding-bottom:6px}
+
+/* Διαδικασία */
+main.ad .ad-process{padding-top:0;padding-bottom:104px}
+main.ad .ad-process>.ad-two{border-top:0}
+main.ad .ad-stick{position:sticky;top:124px}
+main.ad .ad-stick p{margin-top:16px;max-width:24em}
+main.ad .ad-steps{list-style:none;margin:0;padding:0}
+main.ad .ad-steps li{--on:clamp(0,calc((var(--p,1)*1.15 - var(--at,0))*7),1);position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:28px;padding-bottom:48px}
+main.ad .ad-steps li:last-child{padding-bottom:0}
+main.ad .ad-steps li:not(:last-child)::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:rgba(18,58,76,.18)}
+main.ad .ad-steps li>span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid var(--pt);font-family:Comfortaa,system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1;background:color-mix(in srgb,var(--pt) calc(var(--on)*100%),#fff);color:color-mix(in srgb,#fff calc(var(--on)*100%),var(--pt))}
+main.ad .ad-steps h3{font-size:22px;line-height:1.3;margin:13px 0 10px}
+main.ad .ad-steps p{font-size:16.5px}
+main.ad .ad-steps strong{color:var(--pt);font-weight:700}
+
+/* Εμπιστευτικότητα */
+main.ad .ad-conf{background:var(--pt);color:#fff;padding-block:64px}
+main.ad .ad-conf .specialty-wrap{display:grid;grid-template-columns:76px minmax(0,1fr);gap:36px;align-items:center}
+main.ad .ad-conf svg{width:76px;height:76px;color:var(--g)}
+main.ad .ad-conf p{font-size:18.5px;color:rgba(255,255,255,.92)}
+main.ad .ad-conf strong{display:block;font-family:Comfortaa,system-ui,sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,36px);line-height:1.28;letter-spacing:-.03em;color:#fff;margin-bottom:8px;text-wrap:balance}
+
+/* Ερωτήσεις, κλείσιμο */
+main.ad .specialty-faq{--accent:var(--bl)}
+main.ad .specialty-faq details{border-color:var(--ln)}
+main.ad .specialty-faq summary{font-size:18px;color:var(--pt);text-wrap:balance}
+main.ad .specialty-faq summary:hover{color:var(--bl)}
+main.ad .specialty-faq p{font-size:16.5px;line-height:1.75;padding:0 40px 28px 0}
+main.ad .ad-close{background:var(--pale);text-align:center;padding-block:104px}
+main.ad .ad-close h2{max-width:20em;margin-inline:auto}
+main.ad .ad-close h2 .ad-a{display:block}
+main.ad .ad-close p{max-width:36em;margin:20px auto 32px}
+main.ad .ad-close .specialty-wrap>div{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:center}
+
+@media(max-width:1000px){
+  main.ad .ad-two{gap:28px 48px}
+  main.ad .ad-grid{grid-template-columns:1fr 1fr;gap:36px 32px}
+  main.ad .ad-run.on .ad-stage-in{gap:28px 40px}
+  main.ad .ad-say{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:860px){
+  main.ad .ad-hero{display:flex;flex-direction:column-reverse;min-height:0}
+  main.ad .ad-hero-pic{height:min(40svh,330px);min-height:0}
+  main.ad .ad-hero-pic img{object-position:50% 74%}
+  main.ad .ad-hero-txt>div{max-width:none;padding:28px var(--gutter) 30px}
+  main.ad .ad-hero nav{margin-bottom:14px}
+  main.ad .ad-hero h1{font-size:clamp(30px,8.8vw,44px)}
+  main.ad .ad-hero p{font-size:16.5px;margin:16px 0 14px}
+  main.ad .ad-sec{padding-block:76px}
+  main.ad .ad-two{grid-template-columns:minmax(0,1fr);gap:20px}
+  main.ad p{font-size:16.5px;line-height:1.7}
+  main.ad .ad-intro{padding-bottom:72px}
+  main.ad .ad-say{margin-top:44px;padding-top:32px}
+  main.ad .ad-stick{position:static}
+  main.ad .ad-signs{padding-block:76px 72px}
+  main.ad .ad-run.on .ad-stage-in{grid-template-columns:minmax(0,1fr);gap:26px}
+  main.ad .ad-count{grid-template-columns:auto auto 1fr;align-items:end}
+  main.ad .ad-count b{font-size:84px}
+  main.ad .ad-count span{font-size:18px;line-height:1}
+  main.ad .ad-count i{grid-column:auto;margin:0 0 6px 12px;max-width:none}
+  main.ad .ad-run.on .ad-list p{font-size:clamp(23px,7.35vw,36px);line-height:1.34;margin-top:14px}
+  main.ad .ad-note{grid-template-columns:minmax(0,1fr);padding:26px 24px;margin-top:8px}
+  main.ad .ad-note .ad-link{max-width:none}
+  main.ad .ad-process{padding-top:0}
+  main.ad .ad-steps{margin-top:16px}
+  main.ad .ad-steps li{grid-template-columns:46px minmax(0,1fr);gap:18px;padding-bottom:36px}
+  main.ad .ad-steps li>span{width:46px;height:46px;font-size:18px}
+  main.ad .ad-steps li:not(:last-child)::before{left:22px;top:46px}
+  main.ad .ad-steps h3{font-size:20px;margin-top:9px}
+  main.ad .ad-conf{padding-block:52px}
+  main.ad .ad-conf .specialty-wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+  main.ad .ad-conf svg{width:56px;height:56px;margin-left:-6px}
+  main.ad .specialty-faq summary{font-size:17px}
+  main.ad .specialty-faq p{font-size:16px;padding-right:0}
+}
+@media(max-width:560px){
+  main.ad .ad-grid{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:36px}
+  main.ad .ad-grid li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 8px;padding-top:18px}
+  main.ad .ad-grid h3{margin:0 0 6px}
+  main.ad .ad-grid p{grid-column:2}
+  main.ad .ad-grid span{line-height:27px}
+  main.ad .ad-close .specialty-button{width:100%}
+}
+@media(max-width:860px) and (max-height:700px){main.ad .ad-run.on .ad-list p{font-size:clamp(21px,6.4vw,30px)}main.ad .ad-count b{font-size:64px}main.ad .ad-run.on .ad-stage-in{gap:18px;padding-block:10px}}
