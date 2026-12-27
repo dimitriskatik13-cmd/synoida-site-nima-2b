@@ -22,7 +22,7 @@
     li.forEach(function (e, i) {
       var o = i !== k ? 0 : Math.min(k ? u / .1 : 1, k < N - 1 ? (1 - u) / .1 : 1, 1); e.style.opacity = o.toFixed(3);
       var n = words[i].length, lit = i < k ? n : i > k ? 0 : Math.max(0, (u - .05) / .5) * n;
-      words[i].forEach(function (s, j) { s.style.opacity = (.24 + .76 * Math.max(0, Math.min(1, (lit - j) / 2 + .0))).toFixed(2); });
+      words[i].forEach(function (s, j) { s.style.opacity = (.24 + .76 * Math.max(0, Math.min(1, (lit - j) / 2))).toFixed(2); });
     });
     bars.forEach(function (b, i) { b.style.setProperty('--f', i < k ? 1 : i > k ? 0 : Math.min(1, u / .9).toFixed(3)); });
     if (k !== cur) { cur = k; num.textContent = k + 1; }

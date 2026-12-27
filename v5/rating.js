@@ -4,7 +4,7 @@
   var ol = document.querySelector('.ax-steps'); if (!ol) return;
   var li = [].slice.call(ol.children), cards = li.map(function (e) { return e.firstElementChild; });
   var rm = matchMedia('(prefers-reduced-motion: reduce)'), tops = [], H = 0, tick = false, W = 0;
-  var hdr = document.querySelector('header'), bar = document.querySelector('.mobile-actions,.call-bar,[data-mobile-bar]');
+  var hdr = document.querySelector('header');
   function off() { ol.classList.remove('on'); ol.style.removeProperty('--h'); cards.forEach(function (c) { c.style.removeProperty('--c'); }); li.forEach(function (e) { e.style.top = ''; }); }
   function measure() {
     if (rm.matches) { off(); return; }
