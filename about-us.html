@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ΠΑΡΑΓΕΤΑΙ ΑΥΤΟΜΑΤΑ από _build/build.py — μην επεξεργάζεσαι αυτό το αρχείο. Άλλαξε το _build/fragments/<σελίδα>.html ή το _build/template.html και τρέξε: python3 _build/build.py -->
+<!-- Παράγεται από src/about/make.py -->
 <html lang="el">
 <head>
   <meta charset="utf-8" />
@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="assets/preview.css?v=3f1f4dfa73ff" />
   <link rel="stylesheet" href="assets/polish.css?v=4e4a637a0152" />
   <link rel="stylesheet" href="assets/system.css?v=663c7de15d83" />
+  <link rel="stylesheet" href="v5/about.css?v=6f02aabb66" />
 
   <style>
     html { scroll-behavior: smooth; }
@@ -241,74 +242,79 @@
     </nav>
   </header>
 
-<main id="main" class="about-refined">
-  <section class="relative hero-depth about-hero">
-    <div class="relative flex items-end overflow-hidden">
-      <div class="hero-plane"><img fetchpriority="high" src="assets/about-storefront.jpg" srcset="assets/about-storefront-800.webp 800w, assets/about-storefront-1200.webp 1200w, assets/about-storefront-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 1152px" alt="Γυάλινη είσοδος χώρου της ΣΥΝΟΙΔΑ μέσα σε στοά" /></div>
-      <div class="absolute inset-0 hero-scrim-b"></div>
-      <div class="reveal relative about-wrap about-hero-content">
-        <nav aria-label="Breadcrumb" class="about-breadcrumb"><a href="index.html">Αρχική</a><span aria-hidden="true">/</span><span aria-current="page">Σχετικά με μας</span></nav>
-        <p class="about-eyebrow">ΣΥΝΟΙΔΑ · Από το 1998</p>
-        <h1>Μαζί με το παιδί.<br><span>Δίπλα στην οικογένεια.</span></h1>
-        <p class="about-hero-copy">Γνωρίστε την ιστορία μας, τον τρόπο που συνεργαζόμαστε και τους ανθρώπους που στηρίζουν τη διαδρομή κάθε παιδιού.</p>
-        <a class="about-hero-link" href="#about-story">Η δική μας διαδρομή <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
+<main id="main" class="ab">
+  <section class="ab-hero">
+    <div class="ab-hero-txt"><div>
+      <nav aria-label="Breadcrumb"><a href="index.html">Αρχική</a><span aria-hidden="true">/</span><span aria-current="page">Σχετικά με μας</span></nav>
+      <p class="ab-eye">ΣΥΝΟΙΔΑ · Από το 1998</p>
+      <h1>Μαζί με το παιδί.<br><span>Δίπλα στην οικογένεια.</span></h1>
+      <p>Γνωρίστε την ιστορία μας, τον τρόπο που συνεργαζόμαστε και τους ανθρώπους που στηρίζουν τη διαδρομή κάθε παιδιού.</p>
+      <a class="ab-link" href="#about-story">Η δική μας διαδρομή <span aria-hidden="true">↓</span></a>
+    </div></div>
+    <div class="ab-hero-pic"><img fetchpriority="high" src="assets/about-storefront-1600.webp" srcset="assets/about-storefront-800.webp 800w, assets/about-storefront-1200.webp 1200w, assets/about-storefront-1600.webp 1600w" sizes="(max-width:600px) 80vw, (max-width:860px) 100vw, 58vw" width="1600" height="1067" alt="Γυάλινη είσοδος χώρου της ΣΥΝΟΙΔΑ μέσα σε στοά" /><i class="ab-door" aria-hidden="true"></i></div>
   </section>
 
-  <section class="about-manifesto about-section">
-    <div class="about-wrap about-manifesto-layout">
-      <div class="reveal"><p class="about-eyebrow">Αυτό που μας συνδέει</p><p class="about-small-note">Ειδικές θεραπείες για παιδιά και εφήβους στην Ανατολική Αττική.</p></div>
-      <div class="reveal d1"><h2>Πίσω από κάθε στόχο,<br>υπάρχει <span class="about-highlight">ένα παιδί.</span></h2><p>Με τον δικό του ρυθμό, τις δικές του δυνάμεις και όσα το δυσκολεύουν. Ξεκινάμε από εκεί: γνωρίζουμε το παιδί και ακούμε την οικογένειά του.</p><p>Στη ΣΥΝΟΙΔΑ συνδυάζουμε την επιστημονική γνώση με το παιχνίδι και τη σχέση εμπιστοσύνης, ώστε η υποστήριξη να έχει νόημα στην καθημερινή ζωή του παιδιού.</p></div>
-    </div>
+  <section class="ab-sec ab-man"><div class="about-wrap">
+    <p class="ab-eye reveal">Αυτό που μας συνδέει</p>
+    <h2 class="reveal">Πίσω από κάθε στόχο,<br>υπάρχει <span class="ab-un">ένα παιδί.</span></h2>
+    <div class="ab-cols reveal"><p class="ab-note">Ειδικές θεραπείες για παιδιά και εφήβους στην Ανατολική Αττική.</p><p>Με τον δικό του ρυθμό, τις δικές του δυνάμεις και όσα το δυσκολεύουν. Ξεκινάμε από εκεί: γνωρίζουμε το παιδί και ακούμε την οικογένειά του.</p><p>Στη ΣΥΝΟΙΔΑ συνδυάζουμε την επιστημονική γνώση με το παιχνίδι και τη σχέση εμπιστοσύνης, ώστε η υποστήριξη να έχει νόημα στην καθημερινή ζωή του παιδιού.</p></div>
+  </div></section>
+
+  <section id="about-story" class="ab-story">
+    <div class="about-wrap ab-story-head reveal"><p class="ab-eye">Η ιστορία μας</p><h2>Από ένα κέντρο στα Σπάτα, <br>σε τέσσερα στην Ανατολική Αττική.</h2></div>
+    <div class="ab-run"><div class="ab-stage">
+      <ol class="ab-years">
+        <li><div class="ab-ph"><div><figure><img loading="lazy" decoding="async" src="assets/spata-exterior-1600.webp" srcset="assets/spata-exterior-800.webp 800w, assets/spata-exterior-1200.webp 1200w, assets/spata-exterior-1600.webp 1600w" sizes="(max-width:600px) 80vw, (max-width:860px) 100vw, 60vw" width="1600" height="1067" alt="Η πρόσοψη του κέντρου ΣΥΝΟΙΔΑ στα Σπάτα" /></figure></div></div><p class="ab-yr" aria-label="1998"><span aria-hidden="true">1</span><span aria-hidden="true">9</span><span aria-hidden="true">9</span><span aria-hidden="true">8</span></p><p class="ab-pl">Σπάτα</p></li>
+        <li><div class="ab-ph"><div><figure><img loading="lazy" decoding="async" src="assets/rooms/front-artemida.webp" srcset="assets/rooms/front-artemida-m.webp 1100w, assets/rooms/front-artemida.webp 1600w" sizes="(max-width:600px) 80vw, (max-width:860px) 100vw, 60vw" width="1600" height="1067" alt="Η πρόσοψη του κέντρου ΣΥΝΟΙΔΑ στην Αρτέμιδα" /></figure></div></div><p class="ab-yr" aria-label="2010"><span aria-hidden="true">2</span><span aria-hidden="true">0</span><span aria-hidden="true">1</span><span aria-hidden="true">0</span></p><p class="ab-pl">Αρτέμιδα</p></li>
+        <li><div class="ab-ph two"><div><figure><img loading="lazy" decoding="async" src="assets/contact-hero-1600.webp" srcset="assets/contact-hero-800.webp 800w, assets/contact-hero-1200.webp 1200w, assets/contact-hero-1600.webp 1600w" sizes="(max-width:600px) 80vw, (max-width:860px) 100vw, 60vw" width="1600" height="1067" alt="Η πρόσοψη του κέντρου ΣΥΝΟΙΔΑ στη Νέα Μάκρη" /><figcaption>Νέα Μάκρη</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/about-storefront-1600.webp" srcset="assets/about-storefront-800.webp 800w, assets/about-storefront-1200.webp 1200w, assets/about-storefront-1600.webp 1600w" sizes="(max-width:600px) 80vw, (max-width:860px) 100vw, 60vw" width="1600" height="1067" alt="Η είσοδος του κέντρου ΣΥΝΟΙΔΑ στον Μαραθώνα" /><figcaption>Μαραθώνας</figcaption></figure></div></div><p class="ab-yr" aria-label="2018"><span aria-hidden="true">2</span><span aria-hidden="true">0</span><span aria-hidden="true">1</span><span aria-hidden="true">8</span></p><p class="ab-pl">Νέα Μάκρη &amp; Μαραθώνας</p></li>
+      </ol>
+      <div class="ab-rail" aria-hidden="true"><i></i><b>1998</b><b>2010</b><b>2018</b></div>
+    </div></div>
+    <div class="about-wrap ab-now reveal"><p>Σήμερα, σε 4 κέντρα, συνεχίζουμε με την ίδια αφετηρία: να κατανοούμε τις ανάγκες του παιδιού και να στεκόμαστε δίπλα στην οικογένεια με επιστημονικότητα και ενσυναίσθηση.</p><a href="contact-us.html#contact-centres" class="ab-link">Γνωρίστε τα κέντρα μας <span aria-hidden="true">→</span></a></div>
   </section>
 
-  <section id="about-story" class="about-story about-section">
+  <section class="ab-sec ab-team">
     <div class="about-wrap">
-      <div class="about-story-layout">
-        <figure class="reveal about-photo about-history-photo"><div class="depth-box" data-progress="1 0"><div class="depth-clip"><img loading="lazy" decoding="async" src="assets/about-history.jpg" srcset="assets/about-history-800.webp 800w, assets/about-history-1200.webp 1200w, assets/about-history-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 1152px" alt="Εξωτερική όψη κτιρίου με μεγάλη πινακίδα ΣΥΝΟΙΔΑ" /></div></div></figure>
-        <div class="reveal d1 about-story-copy"><p class="about-eyebrow">Η ιστορία μας</p><p class="about-year" aria-label="Από το 1998">1998<span aria-hidden="true">↗</span></p><h2>Από ένα κέντρο στα Σπάτα, <br>σε τέσσερα στην Ανατολική Αττική.</h2><p>Σήμερα, σε <span data-count="4" data-count-ms="1200">4</span> κέντρα, συνεχίζουμε με την ίδια αφετηρία: να κατανοούμε τις ανάγκες του παιδιού και να στεκόμαστε δίπλα στην οικογένεια με επιστημονικότητα και ενσυναίσθηση.</p><a href="contact-us.html#contact-centres" class="about-text-link">Γνωρίστε τα κέντρα μας <span aria-hidden="true">→</span></a></div>
-      </div>
-      <div class="reveal tl about-timeline" data-progress="0.85 0.55" aria-label="Η διαδρομή της ΣΥΝΟΙΔΑ">
-        <div class="tl-line" aria-hidden="true"></div><div class="tl-items">
-          <div class="tl-item" style="--at:0.08"><div class="tl-year">1998</div><div class="tl-place">Σπάτα</div></div>
-          <div class="tl-item" style="--at:0.5"><div class="tl-year">2010</div><div class="tl-place">Αρτέμιδα</div></div>
-          <div class="tl-item" style="--at:0.92"><div class="tl-year">2018</div><div class="tl-place">Νέα Μάκρη &amp; Μαραθώνας</div></div>
-        </div>
+      <div class="ab-two reveal"><div><p class="ab-eye">Η ομάδα μας</p><h2>Διαφορετικές ειδικότητες.<br><span>Κοινή κατεύθυνση.</span></h2></div><p>Οι ανάγκες ενός παιδιού <span class="ab-hi">δεν χωρούν πάντα σε μία ειδικότητα</span>. Οι θεραπευτές μας <span class="ab-hi">συνεργάζονται</span>, ανταλλάσσουν παρατηρήσεις και συνδέουν τους στόχους της υποστήριξής του.</p></div>
+      <p class="ab-sub">Οι ειδικότητες που συνεργάζονται</p>
+      <ul class="ab-dots">
+        <li style="--c:#8DC63F"><b>10</b> <span>λογοθεραπευτές</span><em aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></em></li>
+        <li style="--c:#F7941D"><b>7</b> <span>ψυχολόγοι</span><em aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u></em></li>
+        <li style="--c:#ED1C24"><b>6</b> <span>εργοθεραπευτές</span><em aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u></em></li>
+        <li style="--c:#ED1C24" class="ring"><b>2</b> <span>βοηθοί εργοθεραπείας</span><em aria-hidden="true"><u></u><u></u></em></li>
+        <li style="--c:#00AEEF"><b>2</b> <span>ειδικοί παιδαγωγοί</span><em aria-hidden="true"><u></u><u></u></em></li>
+      </ul>
+      <a href="treatments.html" class="ab-link">Δείτε τις θεραπείες μας <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="ab-princ">
+      <div class="ab-princ-pic"><img loading="lazy" decoding="async" src="assets/about-team-1600.webp" srcset="assets/about-team-800.webp 800w, assets/about-team-1200.webp 1200w, assets/about-team-1600.webp 1600w" sizes="(max-width:600px) 80vw, (max-width:860px) 100vw, 46vw" width="1600" height="1067" alt="Χώρος θεραπείας της ΣΥΝΟΙΔΑ με τραπέζι, καθίσματα και κρεμαστό εξοπλισμό" /></div>
+      <div class="ab-princ-list">
+        <div class="reveal"><h3>Μοιραζόμαστε την εικόνα</h3><p>Η ομάδα συνεδριάζει κάθε μήνα για την εξέλιξη κάθε παιδιού. Οι θεραπευτές συζητούν τις δυσκολίες που προκύπτουν και αναζητούν λύσεις μαζί με τις υπόλοιπες ειδικότητες.</p></div>
+        <div class="reveal"><h3>Στηρίζουμε τους θεραπευτές μας</h3><p>Οι νέοι θεραπευτές πλαισιώνονται σε ένα περιβάλλον υποστήριξης, ανταλλαγής γνώσεων και συνεργασίας.</p></div>
+        <div class="reveal"><h3>Συνεργαζόμαστε μαζί σας</h3><p>Οι δικές σας παρατηρήσεις έχουν θέση στη συζήτηση. Συνδέουμε όσα δουλεύουμε στις συνεδρίες με όσα σας απασχολούν στο σπίτι.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="about-team about-section">
-    <div class="about-wrap">
-      <div class="about-team-intro"><div class="reveal"><p class="about-eyebrow">Η ομάδα μας</p><h2>Διαφορετικές ειδικότητες.<br><span>Κοινή κατεύθυνση.</span></h2></div><p class="reveal d1">Οι ανάγκες ενός παιδιού <span class="about-accent">δεν χωρούν πάντα σε μία ειδικότητα</span>. Οι θεραπευτές μας <span class="about-accent">συνεργάζονται</span>, ανταλλάσσουν παρατηρήσεις και συνδέουν τους στόχους της υποστήριξής του.</p></div>
-      <div class="about-team-layout">
-        <figure class="reveal about-photo"><div class="depth-box" data-progress="1 0"><div class="depth-clip"><img loading="lazy" decoding="async" src="assets/about-team.jpg" srcset="assets/about-team-800.webp 800w, assets/about-team-1200.webp 1200w, assets/about-team-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 1152px" alt="Χώρος θεραπείας της ΣΥΝΟΙΔΑ με τραπέζι, καθίσματα και κρεμαστό εξοπλισμό" /></div></div></figure>
-        <div class="reveal d1 about-team-principles">
-          <div><span class="about-principle-index" aria-hidden="true">01</span><h3>Μοιραζόμαστε την εικόνα</h3><p>Η ομάδα συνεδριάζει κάθε μήνα για την εξέλιξη κάθε παιδιού. Οι θεραπευτές συζητούν τις δυσκολίες που προκύπτουν και αναζητούν λύσεις μαζί με τις υπόλοιπες ειδικότητες.</p></div>
-          <div><span class="about-principle-index" aria-hidden="true">02</span><h3>Στηρίζουμε τους θεραπευτές μας</h3><p>Οι νέοι θεραπευτές πλαισιώνονται σε ένα περιβάλλον υποστήριξης, ανταλλαγής γνώσεων και συνεργασίας.</p></div>
-          <div><span class="about-principle-index" aria-hidden="true">03</span><h3>Συνεργαζόμαστε μαζί σας</h3><p>Οι δικές σας παρατηρήσεις έχουν θέση στη συζήτηση. Συνδέουμε όσα δουλεύουμε στις συνεδρίες με όσα σας απασχολούν στο σπίτι.</p></div>
-        </div>
-      </div>
-      <div class="reveal about-specialties"><p>Οι ειδικότητες που συνεργάζονται</p><ul><li><b>10</b> λογοθεραπευτές</li><li><b>7</b> ψυχολόγοι</li><li><b>6</b> εργοθεραπευτές</li><li><b>2</b> βοηθοί εργοθεραπείας</li><li><b>2</b> ειδικοί παιδαγωγοί</li></ul><a href="treatments.html" class="about-text-link">Δείτε τις θεραπείες μας <span aria-hidden="true">→</span></a></div>
+  <section id="pos-xekiname" class="ab-sec ab-proc">
+    <div class="about-wrap ab-two reveal"><div><p class="ab-eye">Ο τρόπος συνεργασίας μας</p><h2>Πώς ξεκινάμε.<br>Πώς προχωράμε μαζί.</h2></div><div><p>Από την πρώτη συζήτηση έως την παρακολούθηση της προόδου, κάθε βήμα στηρίζεται στη γνωριμία με το παιδί και στη συνεργασία με εσάς.</p><a href="rating.html" class="ab-link">Περισσότερα για την αξιολόγηση <span aria-hidden="true">→</span></a></div></div>
+    <div class="ab-steps-box">
+      <ol class="ab-steps" data-progress="0.8 0.45">
+        <li><span aria-hidden="true">1</span><h3>Πρώτα, ακούμε εσάς</h3><p>Η πρώτη συνάντηση γίνεται μόνο με τον γονέα, χωρίς το παιδί. Συζητάμε όσα σας απασχολούν, το ιστορικό και την καθημερινότητά του.</p></li>
+        <li><span aria-hidden="true">2</span><h3>Γνωρίζουμε το παιδί</h3><p>Ακολουθεί η αξιολόγηση, ώστε να κατανοήσουμε τις δυνατότητες και τις ανάγκες του. Συζητάμε μαζί σας τα ευρήματα και τι σημαίνουν στην πράξη.</p></li>
+        <li><span aria-hidden="true">3</span><h3>Σχεδιάζουμε τα επόμενα βήματα</h3><p>Αν χρειάζεται θεραπευτική υποστήριξη, συζητάμε μαζί σας το πρόγραμμα, τους στόχους και το πλαίσιο συνεργασίας πριν ξεκινήσουμε.</p></li>
+        <li><span aria-hidden="true">4</span><h3>Ξεκινάμε τις συνεδρίες</h3><p>Κάθε συνεδρία διαρκεί 45 λεπτά. Το πρόγραμμα προσαρμόζεται στις ανάγκες του παιδιού. Το παιχνίδι και η σχέση με τον θεραπευτή βοηθούν να ενισχυθούν η συμμετοχή του και η αποτελεσματικότητα των θεραπειών.</p></li>
+        <li><span aria-hidden="true">5</span><h3>Κρατάμε ανοιχτή την επικοινωνία</h3><p>Σας ενημερώνουμε για την πορεία και συζητάμε πρακτικές οδηγίες για το σπίτι, ανάλογα με τους στόχους που δουλεύουμε.</p></li>
+        <li><span aria-hidden="true">6</span><h3>Γραπτή αναφορά προόδου κάθε 6 μήνες</h3><p>Η ομάδα συζητά κάθε μήνα την πρόοδο και τις δυσκολίες που προκύπτουν. Επανεξετάζουμε τους στόχους και σας ενημερώνουμε μέσα από τη συνεργασία μας και τη γραπτή αναφορά προόδου, κάθε 6 μήνες.</p></li>
+      </ol>
+      <div class="ab-ctl" hidden><button type="button" aria-label="Προηγούμενο βήμα">←</button><span aria-hidden="true"><i></i></span><button type="button" aria-label="Επόμενο βήμα">→</button></div>
     </div>
   </section>
 
-  <section id="pos-xekiname" class="about-process about-section">
-    <div class="about-wrap about-process-layout">
-      <div class="reveal about-process-intro"><p class="about-eyebrow">Ο τρόπος συνεργασίας μας</p><h2>Πώς ξεκινάμε.<br>Πώς προχωράμε μαζί.</h2><p>Από την πρώτη συζήτηση έως την παρακολούθηση της προόδου, κάθε βήμα στηρίζεται στη γνωριμία με το παιδί και στη συνεργασία με εσάς.</p><a href="rating.html" class="about-text-link">Περισσότερα για την αξιολόγηση <span aria-hidden="true">→</span></a></div>
-      <div class="reveal d1 steps-draw about-steps" data-progress="0.8 0.55"><div class="steps-line" aria-hidden="true"></div><ol>
-        <li><span class="step-num" data-at aria-hidden="true">1</span><div><h3>Πρώτα, ακούμε εσάς</h3><p>Η πρώτη συνάντηση γίνεται μόνο με τον γονέα, χωρίς το παιδί. Συζητάμε όσα σας απασχολούν, το ιστορικό και την καθημερινότητά του.</p></div></li>
-        <li><span class="step-num" data-at aria-hidden="true">2</span><div><h3>Γνωρίζουμε το παιδί</h3><p>Ακολουθεί η αξιολόγηση, ώστε να κατανοήσουμε τις δυνατότητες και τις ανάγκες του. Συζητάμε μαζί σας τα ευρήματα και τι σημαίνουν στην πράξη.</p></div></li>
-        <li><span class="step-num" data-at aria-hidden="true">3</span><div><h3>Σχεδιάζουμε τα επόμενα βήματα</h3><p>Αν χρειάζεται θεραπευτική υποστήριξη, συζητάμε μαζί σας το πρόγραμμα, τους στόχους και το πλαίσιο συνεργασίας πριν ξεκινήσουμε.</p></div></li>
-        <li><span class="step-num" data-at aria-hidden="true">4</span><div><h3>Ξεκινάμε τις συνεδρίες</h3><p>Κάθε συνεδρία διαρκεί 45 λεπτά. Το πρόγραμμα προσαρμόζεται στις ανάγκες του παιδιού. Το παιχνίδι και η σχέση με τον θεραπευτή βοηθούν να ενισχυθούν η συμμετοχή του και η αποτελεσματικότητα των θεραπειών.</p></div></li>
-        <li><span class="step-num" data-at aria-hidden="true">5</span><div><h3>Κρατάμε ανοιχτή την επικοινωνία</h3><p>Σας ενημερώνουμε για την πορεία και συζητάμε πρακτικές οδηγίες για το σπίτι, ανάλογα με τους στόχους που δουλεύουμε.</p></div></li>
-        <li><span class="step-num" data-at aria-hidden="true">6</span><div><h3>Γραπτή αναφορά προόδου κάθε 6 μήνες</h3><p>Η ομάδα συζητά κάθε μήνα την πρόοδο και τις δυσκολίες που προκύπτουν. Επανεξετάζουμε τους στόχους και σας ενημερώνουμε μέσα από τη συνεργασία μας και τη γραπτή αναφορά προόδου, κάθε 6 μήνες.</p></div></li>
-      </ol></div>
-    </div>
-  </section>
-
-  <section class="about-close about-section"><div class="reveal about-wrap"><p class="about-eyebrow">Το επόμενο βήμα</p><h2>Ας γνωριστούμε.</h2><p>Δεν χρειάζεται να έχετε όλες τις απαντήσεις για να επικοινωνήσετε. Μπορούμε να ξεκινήσουμε από αυτό που σας απασχολεί.</p><a href="contact-us.html" class="about-button">Βρείτε το κέντρο σας <span aria-hidden="true">→</span></a><div class="about-close-signature" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></section>
+  <section class="ab-sec ab-close"><div class="about-wrap reveal">
+    <p class="ab-eye">Το επόμενο βήμα</p><h2>Ας γνωριστούμε.</h2><p>Δεν χρειάζεται να έχετε όλες τις απαντήσεις για να επικοινωνήσετε. Μπορούμε να ξεκινήσουμε από αυτό που σας απασχολεί.</p><a href="contact-us.html" class="about-button">Βρείτε το κέντρο σας <span aria-hidden="true">→</span></a>
+    <div class="about-close-signature" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div></section>
 </main>
 
   <!-- ============ FOOTER ============ -->
@@ -429,5 +435,6 @@
         counters.forEach(function(c){ c.textContent='0'; cio.observe(c); }); }
     })();
   </script>
+<script src="v5/about.js?v=35e482c592" defer></script>
 </body>
 </html>
