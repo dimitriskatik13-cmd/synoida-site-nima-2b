@@ -98,15 +98,18 @@ main.ad .specialty-faq summary{font-size:18.5px;color:var(--ink);text-wrap:balan
 main.ad .specialty-faq summary::after{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pale);color:var(--ink);font-size:21px;line-height:1;transition:background .2s}
 main.ad .specialty-faq :is(summary:hover,details[open] summary)::after{background:var(--g)}
 main.ad .specialty-faq p{font-size:16.5px;line-height:1.75;padding:0 56px 28px 0}
-main.ad .ad-close{background:var(--g);color:var(--ink);padding-block:120px}
-main.ad .ad-close h2{font-size:clamp(32px,5vw,74px);line-height:1.12;letter-spacing:-.045em;max-width:17em}
-main.ad .ad-close h2 .ad-a{background-image:linear-gradient(#fff,#fff)}
-main.ad .ad-close p{font-size:18.5px;max-width:34em;margin:26px 0 34px}
-main.ad .ad-close .specialty-wrap>div{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center}
-main.ad .ad-close .specialty-button{background:var(--ink);color:#fff}
-main.ad .ad-close .specialty-button:hover{background:#1f2022}
-main.ad .ad-close .ad-link{border-bottom-color:rgba(47,49,51,.4)}
-main.ad .ad-close a:focus-visible{outline-color:var(--ink)}
+main.ad .ad-close{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);min-height:min(660px,80vh);background:var(--ink);color:#fff;overflow:hidden}
+main.ad .ad-close-pic{position:relative;transform:none;transition:opacity 1.1s ease-out}
+main.ad .ad-close-pic img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:60% 60%}
+main.ad .ad-close-pic::after{content:"";position:absolute;inset:0 -1px 0 68%;background:linear-gradient(90deg,rgba(47,49,51,0),var(--ink))}
+main.ad .ad-close-txt{position:relative;display:flex;align-items:center;padding:96px max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter))) 96px 24px}
+main.ad .ad-close h2{font-size:clamp(32px,3.35vw,52px);line-height:1.2;color:#fff}
+main.ad .ad-close h2 .ad-a{display:block;margin:.28em 0 0;padding:0;background:none;color:var(--g)}
+main.ad .ad-close p{font-size:18px;max-width:30em;margin:24px 0 32px;color:rgba(255,255,255,.9)}
+main.ad .ad-close-txt>div>div{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+main.ad .ad-close .specialty-button{background:var(--g);color:var(--ink)}
+main.ad .ad-close .specialty-button:hover{background:#fff}
+main.ad .ad-close .ad-link{border-bottom-color:rgba(255,255,255,.45)}
 @media(prefers-reduced-motion:no-preference){
 .js main.ad .ad-glass{display:grid}
 .js main.ad .ad-scope h2 .ad-a,.js main.ad .reveal h2 .ad-a{background-size:0 100%}
@@ -159,7 +162,10 @@ main.ad .ad-conf .specialty-wrap{grid-template-columns:minmax(0,1fr);gap:24px}
 main.ad .ad-conf svg{width:92px;height:92px;margin-left:-14px}
 main.ad .specialty-faq summary{font-size:17px}
 main.ad .specialty-faq p{font-size:16px;padding-right:0}
-main.ad .ad-close{padding-block:76px}
+main.ad .ad-close{display:block}
+main.ad .ad-close-pic{height:min(40svh,72vw,400px)}
+main.ad .ad-close-pic::after{inset:45% 0 -1px;background:linear-gradient(rgba(47,49,51,0),var(--ink))}
+main.ad .ad-close-txt{margin-top:-24px;padding:0 var(--gutter) 60px}
 }
 @media(max-width:600px){
 main.ad .ad-sec{padding-block:60px}
@@ -168,6 +174,7 @@ main.ad .ad-grid li{grid-template-columns:76px minmax(0,1fr);gap:18px}
 main.ad .ad-grid h3{margin-bottom:5px}
 main.ad .ad-grid p{font-size:16px;line-height:1.6}
 main.ad .ad-close .specialty-button{width:100%}
-main.ad .ad-close h2{font-size:clamp(26px,8.2vw,42px)}
+main.ad .ad-close h2{font-size:clamp(26px,7.8vw,42px)}
+main.ad .ad-close p{font-size:16.5px;margin:18px 0 26px}
 }
 @media(max-width:860px) and (max-height:700px){main.ad .ad-run.on .ad-list p{font-size:clamp(21px,6.7vw,30px)}main.ad .ad-count{width:84px}main.ad .ad-count b{font-size:38px}main.ad .ad-run.on .ad-stage-in{gap:18px;padding-block:10px}}
